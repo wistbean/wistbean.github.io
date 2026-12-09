@@ -58,7 +58,7 @@
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-PUJWbAJq&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-ACppcHkM&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -129,7 +129,7 @@
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-UYlPMEkl&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-IVhyckDi&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -271,7 +271,7 @@ b站、Youtube之前说过了，b站不仅仅是个二次元的视频资源网�
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-nyFIRnmd&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-QKppNYng&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -345,7 +345,7 @@ chines robot，丢脸不?
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-pWaiOWbk&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-UrwjVcdx&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -428,7 +428,7 @@ chines robot，丢脸不?
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-JGdEMQVw&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-vTvMUwFF&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -503,7 +503,7 @@ chines robot，丢脸不?
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-YFHbIxPh&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-rGNEGcdE&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -589,7 +589,7 @@ chines robot，丢脸不?
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-JtRoWpOh&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-NFvrURYm&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -675,7 +675,7 @@ PyCharm编辑器的使用
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-jpZyEIjR&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-cCZJDNjD&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -757,7 +757,7 @@ PyCharm编辑器的使用
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-YNugdxiy&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-pDetFRBq&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -831,7 +831,7 @@ AI 能够帮助我们，也会害了我们，所以我们应该不断的学习�
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-YlVMZcqL&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-HQFDszyz&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -1112,6 +1112,32 @@ big-data
     </item>
     
     <item>
+      <title>通过互联网赚取你的第一桶金</title>
+      <description> 
+
+内容通过互联网赚钱的 9 种渠道
+肯定会电台相关肯定会电台肯定会电台RSS订阅
+
+相关阅读
+不忘科比的黑曼巴精神
+忙到连妈都不认识了
+【解决】requests 请求报错 Max retries exceeded with url
+
+ </description>
+      <itunes:author> wistbean</itunes:author>
+      <itunes:subtitle> </itunes:subtitle>
+      <itunes:summary>  </itunes:summary>
+      <itunes:image href="https://wistbean.org/images/cover.jpg" />
+      <enclosure url="https://wistbean.org/podcast/38.mp3" length="14698979" type=""/>
+      <guid></guid>
+      <pubDate>Thu, 09 Aug 2018 17:45:26 GMT</pubDate>
+      <itunes:duration>00:17:29</itunes:duration>
+      <psc:chapters version="1.2" xmlns:psc="http://podlove.org/simple-chapters">
+        
+      </psc:chapters>
+    </item>
+    
+    <item>
       <title>你的个人隐私被泄露了，咋办？</title>
       <description> 
         
@@ -1119,7 +1145,7 @@ big-data
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-plnnQSWN&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-ywEIGoQf&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
@@ -1159,32 +1185,6 @@ big-data
     </item>
     
     <item>
-      <title>通过互联网赚取你的第一桶金</title>
-      <description> 
-
-内容通过互联网赚钱的 9 种渠道
-肯定会电台相关肯定会电台肯定会电台RSS订阅
-
-相关阅读
-不忘科比的黑曼巴精神
-忙到连妈都不认识了
-【解决】requests 请求报错 Max retries exceeded with url
-
- </description>
-      <itunes:author> wistbean</itunes:author>
-      <itunes:subtitle> </itunes:subtitle>
-      <itunes:summary>  </itunes:summary>
-      <itunes:image href="https://wistbean.org/images/cover.jpg" />
-      <enclosure url="https://wistbean.org/podcast/38.mp3" length="14698979" type=""/>
-      <guid></guid>
-      <pubDate>Thu, 09 Aug 2018 17:45:26 GMT</pubDate>
-      <itunes:duration>00:17:29</itunes:duration>
-      <psc:chapters version="1.2" xmlns:psc="http://podlove.org/simple-chapters">
-        
-      </psc:chapters>
-    </item>
-    
-    <item>
       <title>找到你要的资源，Google高级搜索技巧</title>
       <description> 
         
@@ -1192,7 +1192,7 @@ big-data
         
         
           var ap = new APlayer({
-            element: document.getElementById(&amp;quot;aplayer-EGTRbmnL&amp;quot;),
+            element: document.getElementById(&amp;quot;aplayer-YVYZIDme&amp;quot;),
             narrow: false,
             autoplay: false,
             showlrc: false,
