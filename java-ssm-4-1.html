@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/java-ssm-4-1.html">
+    
+    
+    <title>「4-1」 Java文件服务器 FastDFS 的搭建教程 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="教程,Java,Intellij IDEA,Java视频教程,项目实战,分布式,SSM,码农商城,EasyUI,商品分类管理,FastDFS,SecureCRT">
+    <meta name="description" content="SSM视频教程第4-1节：文件服务器搭建   什么是 FastDFS开源项目地址：fastdfs 主要功能 文件存储 文件同步和文件的访问 解决高并发和负载均衡的问题  工作方式                                                                                             FastDFS工作原理">
+<meta name="keywords" content="Java, Java视频教程, 项目实战, 分布式, 教程, SSM, EasyUI, 商品分类管理, Intellij IDEA, FastDFS, SecureCRT, 码农商城">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「4-1」 Java文件服务器 FastDFS 的搭建教程">
+<meta property="og:url" content="https://wistbean.org/java-ssm-4-1.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="SSM视频教程第4-1节：文件服务器搭建   什么是 FastDFS开源项目地址：fastdfs 主要功能 文件存储 文件同步和文件的访问 解决高并发和负载均衡的问题  工作方式                                                                                             FastDFS工作原理">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/fastdfs.png">
+<meta property="og:updated_time" content="2026-03-26T10:26:37.358Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="「4-1」 Java文件服务器 FastDFS 的搭建教程">
+<meta name="twitter:description" content="SSM视频教程第4-1节：文件服务器搭建   什么是 FastDFS开源项目地址：fastdfs 主要功能 文件存储 文件同步和文件的访问 解决高并发和负载均衡的问题  工作方式                                                                                             FastDFS工作原理">
+<meta name="twitter:image" content="https://wistbean.org/images/fastdfs.png">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「4-1」 Java文件服务器 FastDFS 的搭建教程","description":"SSM视频教程第4-1节：文件服务器搭建 什么是 FastDFS开源项目地址：fastdfs 主要功能 文件存储 文件同步和文件的访问 解决高并发和负载均衡的问题 工作方式 FastDFS工作原理 搭建FastDFS优惠购买搬瓦工方式购买搬瓦工VPS省钱攻略：获取搬瓦工优惠码 FastDFS搭建文档fastdfs&#x","datePublished":"2018-10-23T15:23:00.000Z","dateModified":"2026-03-26T10:26:37.358Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/java-ssm-4-1.html"}}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">「4-1」 Java文件服务器 FastDFS 的搭建教程</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/Java/" class="rk-crumb-link">#Java</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2018-10-23T15:23:00.000Z">2018-10-23</time>
+      
+      <a href="/categories/Java/" class="rk-meta-chip">Java</a>
+      
+      <span class="rk-meta-chip">311 字 · ~1 min</span>
+    </div>
+    <h1 class="rk-post-title">「4-1」 Java文件服务器 FastDFS 的搭建教程</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程第4-1节：文件服务器搭建"><span class="post-toc-text">SSM视频教程第4-1节：文件服务器搭建</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#什么是-FastDFS"><span class="post-toc-text">什么是 FastDFS</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#主要功能"><span class="post-toc-text">主要功能</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#工作方式"><span class="post-toc-text">工作方式</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#搭建FastDFS"><span class="post-toc-text">搭建FastDFS</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#优惠购买搬瓦工方式"><span class="post-toc-text">优惠购买搬瓦工方式</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#FastDFS搭建文档"><span class="post-toc-text">FastDFS搭建文档</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#相关教程"><span class="post-toc-text">相关教程</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程目录"><span class="post-toc-text">SSM视频教程目录</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#相关阅读"><span class="post-toc-text">相关阅读</span></a></li></ol></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-java-ssm-4-1"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <h1 id="SSM视频教程第4-1节：文件服务器搭建"><a href="#SSM视频教程第4-1节：文件服务器搭建" class="headerlink" title="SSM视频教程第4-1节：文件服务器搭建"></a>SSM视频教程第4-1节：文件服务器搭建</h1><iframe src="//player.bilibili.com/player.html?aid=34587529&cid=60592542&page=1" width="100%" height="436" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+<h1 id="什么是-FastDFS"><a href="#什么是-FastDFS" class="headerlink" title="什么是 FastDFS"></a>什么是 FastDFS</h1><p>开源项目地址：<a href="https://github.com/happyfish100/fastdfs" target="_blank" rel="noopener">fastdfs</a></p>
+<h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ol>
+<li>文件存储</li>
+<li>文件同步和文件的访问</li>
+<li>解决高并发和负载均衡的问题</li>
+</ol>
+<h2 id="工作方式"><a href="#工作方式" class="headerlink" title="工作方式"></a>工作方式</h2><figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fastdfs.png" alt="FastDFS工作原理" title="">
+                </div>
+                <div class="image-caption">FastDFS工作原理</div>
+            </figure>
+
+<h1 id="搭建FastDFS"><a href="#搭建FastDFS" class="headerlink" title="搭建FastDFS"></a>搭建FastDFS</h1><h2 id="优惠购买搬瓦工方式"><a href="#优惠购买搬瓦工方式" class="headerlink" title="优惠购买搬瓦工方式"></a>优惠购买搬瓦工方式</h2><p><a href="https://wistbean.org/banwagong-coupon.html">购买搬瓦工VPS省钱攻略：获取搬瓦工优惠码</a></p>
+<h2 id="FastDFS搭建文档"><a href="#FastDFS搭建文档" class="headerlink" title="FastDFS搭建文档"></a>FastDFS搭建文档</h2><p><a href="https://github.com/happyfish100/fastdfs/wiki" target="_blank" rel="noopener">fastdfs&#x2F;wiki</a></p>
+<h1 id="相关教程"><a href="#相关教程" class="headerlink" title="相关教程"></a>相关教程</h1><ul>
+<li><a href="https://www.cnblogs.com/chiangchou/p/fastdfs.html#_label1_1" target="_blank" rel="noopener">用FastDFS一步步搭建文件管理系统</a></li>
+<li><a href="https://blog.csdn.net/XY_2017ChaseDream/article/details/80076932" target="_blank" rel="noopener">FastDFS分布式文件系统搭建教程</a></li>
+</ul>
+<h1 id="SSM视频教程目录"><a href="#SSM视频教程目录" class="headerlink" title="SSM视频教程目录"></a>SSM视频教程目录</h1><ul>
+<li><a href="https://wistbean.org/java-ssm-video.html#SSM%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B%E7%9B%AE%E5%BD%95">SSM视频教程目录</a></li>
+</ul>
+<!-- internal-links:start -->
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/java-ssm-4-2.html">「4-2」 使用 Nginx 访问 FastDSF 文件服务器</a></li>
+<li><a href="/java-ssm-4-3.html">「4-3」SpringMVC整合FastDFS实现文件上传下载</a></li>
+<li><a href="/java-ssm-4-4.html">「4-4」SpringMVC整合富文本编辑器百度UEditor的使用</a><!-- internal-links:end --></li>
+</ul>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/java-ssm-4-1.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/EasyUI/">EasyUI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/FastDFS/">FastDFS</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Intellij-IDEA/">Intellij IDEA</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java/">Java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java视频教程/">Java视频教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SSM/">SSM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SecureCRT/">SecureCRT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/分布式/">分布式</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/商品分类管理/">商品分类管理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/教程/">教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/码农商城/">码农商城</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/项目实战/">项目实战</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html&title=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html&title=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-4-1.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/5s-can-change-your-life.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">改变了生活的 5 秒法则</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/how-to-learn-python-spider.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">python 爬虫应该学习什么知识点？</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html&title=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html&title=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C4-1%E3%80%8D%20Java%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%20FastDFS%20%E7%9A%84%E6%90%AD%E5%BB%BA%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-1.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-4-1.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAAAAACKZ2kyAAABwElEQVR42u3awQ4CIQyE4X3/l16vJgac6bSo8ee0Ibp8emigw3XJ434arzOr+eeZ1TuviQEXLtyYe2+HjljNuD9y9Rm4cOGe5+4Ljfuso+1iBxcu3B/hKpsVuHDh/jNXmXGLIFy4cD/FVQ4/eqlyi9fIWQ0uXLgBV+9Szj2P9HfhwoVb4t7myNus0epw4cI9wnW3L0kQkjRT4MKF+21cvYQlcez+/Zf7Zbhw4Q5wa1cr9HjVvaLxppDBhQt3mFuLQt3LFkkjBi5cuNPcWjvDjUbc7dFyFbhw4R7h6uGocizpikijww9cuHCbuMk1qTx0sQsZXLhwj3DdCCRprTa0XOHChTvMVS5G1JavtUuksxpcuHCHuUnrU1/GPQi5LVq4cOFOcPWjThKx1AJd42IWXLhwB7j6cEtPc7sELly4B7l6IdO3Jl3FLtriwIUL1+TWStgdDyNMhQsX7nFu75UIt3jpsa79Y+DChRtzaxcjkjaKHszY1RcuXLit3KTQKMvoFbShvwsXLtzj3H1hqn3GPrHBhQv3y7hJZJJ0OeDChXueqzc3k5BV/wuKmTBcuHCbuLXgc798V1GL+rtw4cKtcB/KEXuKTwQsFAAAAABJRU5ErkJggg==" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

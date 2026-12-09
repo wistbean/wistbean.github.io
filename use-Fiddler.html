@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/use-Fiddler.html">
+    
+    
+    <title>Fiddler 抓包工具完全使用教程 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="python,工具使用,Fiddler,抓包工具fiddler,fiddler 下载安装,fiddler抓包步骤,fiddler 抓包安卓,fiddler 抓包app,fiddler 断点,fiddler 抓包ios app,fiddler 手机抓包教程,fiddler 抓包原理,fiddler 抓包修改数据,fiddler 抓包分析数据">
+    <meta name="description" content="什么是 Fiddler ？Fiddler是一款免费强大的抓包工具，有了它可以抓取我们在网上的一些请求数据，除了PC端之外，手机也可以使用它来抓包。 fiddler 抓包原理就是它能够代理我们一些数据的访问和返回，它以web代理服务器的形式工作：">
+<meta name="keywords" content="Fiddler, 工具使用, python, 抓包工具fiddler, fiddler 下载安装, fiddler抓包步骤, fiddler 抓包安卓, fiddler 抓包app, fiddler 断点, fiddler 抓包ios app, fiddler 手机抓包教程, fiddler 抓包原理, fiddler 抓包修改数据, fiddler 抓包分析数据">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fiddler 抓包工具完全使用教程">
+<meta property="og:url" content="https://wistbean.org/use-Fiddler.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="什么是 Fiddler ？Fiddler是一款免费强大的抓包工具，有了它可以抓取我们在网上的一些请求数据，除了PC端之外，手机也可以使用它来抓包。 fiddler 抓包原理就是它能够代理我们一些数据的访问和返回，它以web代理服务器的形式工作：">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/fiddler1.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler4.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler2.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler3.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler5.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler6.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler7.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler8.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler9.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler10.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler11.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler12.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler16.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler17.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler18.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler19.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler20.png">
+<meta property="og:image" content="https://wistbean.org/images/fiddler1.jpg">
+<meta property="og:image" content="https://wistbean.org/images/fiddler21.png">
+<meta property="og:updated_time" content="2026-03-26T10:26:37.523Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fiddler 抓包工具完全使用教程">
+<meta name="twitter:description" content="什么是 Fiddler ？Fiddler是一款免费强大的抓包工具，有了它可以抓取我们在网上的一些请求数据，除了PC端之外，手机也可以使用它来抓包。 fiddler 抓包原理就是它能够代理我们一些数据的访问和返回，它以web代理服务器的形式工作：">
+<meta name="twitter:image" content="https://wistbean.org/images/fiddler1.png">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fiddler 抓包工具完全使用教程","description":"什么是 Fiddler ？Fiddler是一款免费强大的抓包工具，有了它可以抓取我们在网上的一些请求数据，除了PC端之外，手机也可以使用它来抓包。 fiddler 抓包原理就是它能够代理我们一些数据的访问和返回，它以web代理服务器的形式工作： 那么我们有了这个 Fiddler 工具之后，就可以对一些数据进行拦截，拿到","datePublished":"2019-10-11T11:49:27.000Z","dateModified":"2026-03-26T10:26:37.523Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/use-Fiddler.html"}}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">Fiddler 抓包工具完全使用教程</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/教程/" class="rk-crumb-link">#教程</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2019-10-11T11:49:27.000Z">2019-10-11</time>
+      
+      <a href="/categories/教程/" class="rk-meta-chip">教程</a>
+      
+      <span class="rk-meta-chip">2587 字 · ~6 min</span>
+    </div>
+    <h1 class="rk-post-title">Fiddler 抓包工具完全使用教程</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#什么是-Fiddler-？"><span class="post-toc-text">什么是 Fiddler ？</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#配置Chrome使用Fiddler"><span class="post-toc-text">配置Chrome使用Fiddler</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#抓取-HTTPS-请求数据"><span class="post-toc-text">抓取 HTTPS 请求数据</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#配置手机使用Fiddler"><span class="post-toc-text">配置手机使用Fiddler</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Fiddler怎么修改请求和返回数据"><span class="post-toc-text">Fiddler怎么修改请求和返回数据</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#请求前修改请求数据"><span class="post-toc-text">请求前修改请求数据</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#请求后修改返回数据"><span class="post-toc-text">请求后修改返回数据</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#相关文章"><span class="post-toc-text">相关文章</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#相关阅读"><span class="post-toc-text">相关阅读</span></a></li></ol></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-use-Fiddler"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <h1 id="什么是-Fiddler-？"><a href="#什么是-Fiddler-？" class="headerlink" title="什么是 Fiddler ？"></a>什么是 Fiddler ？</h1><p><a href="https://www.telerik.com/fiddler" target="_blank" rel="noopener">Fiddler</a>是一款免费强大的抓包工具，有了它可以抓取我们在网上的一些请求数据，除了PC端之外，手机也可以使用它来抓包。</p>
+<p>fiddler 抓包原理就是它能够代理我们一些数据的访问和返回，它以web代理服务器的形式工作：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler1.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>那么我们有了这个 Fiddler 工具之后，就可以对一些数据进行拦截，拿到我们想要的数据，还可以对请求数据进行篡改，有一些游戏不是根据你玩了多少分然后排名的么？如果我们能够使用它来拦截请求数据，把分数改高一点，再请求给服务器，是不是很爽？当然了，Fiddler 的用处还有很多。比如Python爬虫前的数据解析等骚操作。</p>
+<h1 id="配置Chrome使用Fiddler"><a href="#配置Chrome使用Fiddler" class="headerlink" title="配置Chrome使用Fiddler"></a>配置Chrome使用Fiddler</h1><p>点击<a href="https://www.telerik.com/download/fiddler" target="_blank" rel="noopener">fiddler官网</a>下载，安装之后自动打开。点击<code>File-&gt;Capture Traffic</code>就可以来抓包了。</p>
+<blockquote>
+<p>如果你觉得麻烦，没关系，我已经帮你打包好了，直接在公众号「wistbean」发送「抓包」直接获取。</p>
+</blockquote>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler4.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>Fiddler使用的代理地址：127.0.0.1，端口是：8888。我比较喜欢使用 Chrome 浏览器，简单说下配置 Chrome 使用 Fiddler ，也就是让 Fiddler 来抓取我们在 Chrome 浏览器请求和返回数据。</p>
+<p>Chrome 默认会使用系统的代理，你可以在 Chrome 浏览器中的<code>设置--&gt;高级--&gt;打开代理设置</code>来设置你的代理地址和端口号。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler2.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>接着点击<code>局域网设置</code>，勾选<code>为 LAN 使用代理服务器</code> ，把地址：127.0.0.1，端口：8888 填进去就可以了。</p>
+<h1 id="抓取-HTTPS-请求数据"><a href="#抓取-HTTPS-请求数据" class="headerlink" title="抓取 HTTPS 请求数据"></a>抓取 HTTPS 请求数据</h1><p>现在已经很多请求都是用 https 了，那么我们得给 Fiddler 安装证书才可以使用，有些 Windows 系统在使用的时候会发现这样的错误：</p>
+<blockquote>
+<p>1.Tunnel to 443<br>2.!ERROR: Failed to generate Certificate using CertEnroll. System.Reflection.TargetInvocationException…</p>
+</blockquote>
+<p>需要设置抓取 HTTPS 请求，点击菜单 <code>Tools-&gt;Options</code> , 接着选择 HTTPS ,选择 <code>Decrypt HTTPS traffic</code>。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler3.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>接着点击右上角的 <code>Action</code> 按钮，然后选择 <code>Reset All Certificates</code>。</p>
+<p>然后在 Chrome 中输入 localhost:8888,下载证书进行安装。</p>
+<p>如果还是发现 <code>Tunnel to 443</code> 错误的话，可以下载<a href="/images/fiddlercertmaker.exe">fiddlercertmaker.exe</a> ，双击运行安装。再打开Fiddler。</p>
+<p>最后在 菜单 <code>Tools-&gt;Options</code> 右上角的 <code>Action</code> 按钮选择 <code>Trust Root Certificate</code>。</p>
+<p>那么接下来就可以进行抓包了，在 Chrome 中输入百度的网址之后，可以看到如下的样子：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler5.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>简单介绍一下每一栏都代表啥吧，其实很简单：</p>
+<blockquote>
+<p>Result : 请求的 HTTP(s) 状态吗<br>Protocol : 请求协议<br>HOST :  请求的主机名<br>URL : 请求的资源目录位置<br>Body : 请求大小<br>Caching : 请求的缓存<br>Content-Type : 服务器响应的实体类型<br>Process : 是谁（进程）发送的<br>Comments : 备注<br>Custom : 自定义</p>
+</blockquote>
+<p>当我们点击某一条请求后，在右边的 Insepector 中就可以看到具体的请求和返回信息内容了：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler6.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+
+<p>那么这时候就可以分析某个你想要抓取的接口的返回数据，对其进行正则分析，做你想做的事情。</p>
+<h1 id="配置手机使用Fiddler"><a href="#配置手机使用Fiddler" class="headerlink" title="配置手机使用Fiddler"></a>配置手机使用Fiddler</h1><p>移动互联网时代，人手一部手机，移动 web 网站，手机 APP 等都需要数据交互，我们想从中抓取数据，怎么办呢？</p>
+<p>那么就需要来配置一下手机使用 Fiddler。</p>
+<p>步骤如下：</p>
+<ol>
+<li>Fiddler的Connection像以下这样设置：</li>
+</ol>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler7.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<ol start="2">
+<li><p>把你的手机和电脑连接同一个 WIFI。</p>
+</li>
+<li><p>获取你电脑的 ip 地址。打开终端，输入ipconfig。找到你的 IPv4 地址，复制下来。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler8.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+</li>
+<li><p>手机打开你连接的 wifi ，设置代理服务器和端口，这里的服务器地址就是你刚找到的 IPv4 地址，端口8888：</p>
+</li>
+</ol>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler9.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<ol start="5">
+<li>手机打开浏览器输入你的 IPv4 地址和端口，下载安装证书：</li>
+</ol>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler10.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>Android手机这样就配置好了，iPhone的话还要授权一下，在你手机的 <code>设置--&gt;通用--&gt;关于--&gt;证书信任--&gt;把刚刚下载的证书打上勾</code>。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler11.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>那么这个时候，你手机的所有访问都可以用Fiddler来抓包了。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler12.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>可以看到，我手机打开了微信，网易云音乐。</p>
+<h1 id="Fiddler怎么修改请求和返回数据"><a href="#Fiddler怎么修改请求和返回数据" class="headerlink" title="Fiddler怎么修改请求和返回数据"></a>Fiddler怎么修改请求和返回数据</h1><p>我们已经 Fiddler 是干嘛的了，也设置了 PC 端和手机端都可以抓取数据和分析数据了。那么怎么做点坏事呢？哦不是，怎么去修改我们的请求和返回数据呢？</p>
+<p>接下来就来说说，怎么在请求前修改请求数据和怎么在返回的时候把数据给改了。</p>
+<h2 id="请求前修改请求数据"><a href="#请求前修改请求数据" class="headerlink" title="请求前修改请求数据"></a>请求前修改请求数据</h2><p>按住 F11 打个断点，那么这时候的请求，就还没到服务器之前就被我们阻断下来，也就是在这个时候我们可以进行数据修改操作了。</p>
+<p>首先在Fiddler<strong>按一下 F11 ，在请求前打断点</strong>，这样的话，你的请求就会被拦截下来。</p>
+<p>这里以注册「逼乎」为例，哈哈真特么什么网站都有。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler16.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>随便填点信息，然后点击注册按钮，这时候请求就被我们拦截下来了。我们可以使用 Filter 过滤我们想看的请求信息。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler17.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>这时候我们点击左边的请求数据，看到右边，我们的请求表单数据就显示出来了，哇靠！！密码都不加密的么？</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler18.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>我们 user_name 这个参数的名称给改了，改成「wistbean真特么帅」，然后点击 <code>Run to Completion</code>,也就是这个时候才真正的把数据传到他们的服务器去。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler19.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+<p>这就算注册完了，然后我们点击菜单下面的 「Go」 可以把剩下的拦截的所有请求直接运行，再看下我们看注册完的网页，可以发现，我们的账户名变成「wistbean真特么帅」了。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler20.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+
+<p>说明修改数据有效。</p>
+<h2 id="请求后修改返回数据"><a href="#请求后修改返回数据" class="headerlink" title="请求后修改返回数据"></a>请求后修改返回数据</h2><p>知道怎么在请求前修改数据了，那么修改返回数据也是一个道理的，这时候要打的断点快捷键是<code>ALT+F11</code>，然后操作还是和刚刚一样，只不过是在服务器返回数据的时候被拦截，我们修改数据之后再返回客户端。</p>
+<p>无聊的时候可以装下逼或者整蛊一些朋友，比如就有朋友给我推网易的歌，我把数据拦截了一下，把信息给改了，然后我朋友一脸懵逼：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler1.jpg" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/fiddler21.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<p>ok，以上，主要是想说一下这个 Fiddler 怎么使用，好玩。</p>
+<h1 id="相关文章"><a href="#相关文章" class="headerlink" title="相关文章"></a>相关文章</h1><p><a href="https://www.jianshu.com/p/99b6b4cd273c" target="_blank" rel="noopener">Fiddler教程</a><br><a href="https://www.jianshu.com/p/32c99f94881f" target="_blank" rel="noopener">Fiddler使用教程</a></p>
+<!-- internal-links:start -->
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/valuable-place.html">这些非常有价值的学习网站，你知道几个？</a></li>
+<li><a href="/vip-fxxkpython-part-1.html">我的Python VIP第一期都讲了些什么</a></li>
+<li><a href="/voice-relaxation.html">用声音对自己说话：最简单有效的放松技巧</a><!-- internal-links:end --></li>
+</ul>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/use-Fiddler.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Fiddler/">Fiddler</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-下载安装/">fiddler 下载安装</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-手机抓包教程/">fiddler 手机抓包教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包app/">fiddler 抓包app</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包ios-app/">fiddler 抓包ios app</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包修改数据/">fiddler 抓包修改数据</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包分析数据/">fiddler 抓包分析数据</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包原理/">fiddler 抓包原理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-抓包安卓/">fiddler 抓包安卓</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler-断点/">fiddler 断点</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/fiddler抓包步骤/">fiddler抓包步骤</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/python/">python</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/工具使用/">工具使用</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/抓包工具fiddler/">抓包工具fiddler</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html&title=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html&title=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/use-Fiddler.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/jia-fang-si-wei.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">要有点甲方思维</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/zi-you-zhi-ye-10000.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">如何通过自由职业月入10000</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html&title=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html&title=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8AFiddler%20%E6%8A%93%E5%8C%85%E5%B7%A5%E5%85%B7%E5%AE%8C%E5%85%A8%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fuse-Fiddler.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/use-Fiddler.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAAAAACKZ2kyAAAB0UlEQVR42u3aS27DMAwFwNz/0um2QGHlkbQUFxitAsNWxl4Q4uf1itf7z/p9/erOqytXz962cHFxx9z3cq0Ra9DVf613uDLg4uKe51a3TsJcHgQTAy4u7vO5CasaCnFxcf87t5r85Pvj4uI+h5uEoV6qU93ztlwNFxd3wM2rlPt+b6nv4uLitrjv4qqGp16ydLk/Li7uEW4eUJIDRx6YeockXFzck9y8QZIHtcmLRfvg4uJu4+aFj2orJTkMlZ/CxcU9wp2UOCeDF5NCDC4u7kluwqqGnl7BpZz84OLibuBWDze915t0TF7VL4eLizvgrg8fa0TvmDIKZLi4uEe4CSUPbcn9eYpVSH5wcXFv5fYaHtUWS/XKh7iLi4u7mZsXNZLEptpqHZVKcXFxj3CT4JU3R6uhKi/T4OLifotbHcuYD14UyiW4uLjHuXk4S8JWr9j64U5cXNzN3N6QRD6SVU2Wyt1XXFzcDdz5SETyN9VXipqsuLi4m7nV9GNS5sg/QTSehYuLu5lbbWkkaU+eGjULpri4uI/hTgazbmjK4uLiPpKbFzjuKnxsjLu4uLhLbj6CWS2R9BKnD01WXFzczdxe47PagOkFtVF9FxcXt8P9AZJ4cbApw2vjAAAAAElFTkSuQmCC" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

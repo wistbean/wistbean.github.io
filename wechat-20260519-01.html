@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/wechat-20260519-01.html">
+    
+    
+    <title>我用一小时做了个健身小程序 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="AI,编程思考,独立开发">
+    <meta name="description" content="昨晚用 AI 加微信开发者工具，一小时把一个想了很久的健身小程序从想法做到了能跑通主流程的状态，873 个动作库和云端记录都接上了。">
+<meta name="keywords" content="我用一小时做了个健身小程序, 健身小程序, AI 编程, 独立开发, 微信开发者工具">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我用一小时做了个健身小程序">
+<meta property="og:url" content="https://wistbean.org/wechat-20260519-01.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="昨晚用 AI 加微信开发者工具，一小时把一个想了很久的健身小程序从想法做到了能跑通主流程的状态，873 个动作库和云端记录都接上了。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-01.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-02.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-03.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-04.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-05.png">
+<meta property="og:updated_time" content="2026-12-06T06:21:54.696Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="我用一小时做了个健身小程序">
+<meta name="twitter:description" content="昨晚用 AI 加微信开发者工具，一小时把一个想了很久的健身小程序从想法做到了能跑通主流程的状态，873 个动作库和云端记录都接上了。">
+<meta name="twitter:image" content="https://wistbean.org/images/wechat/wechat-20260519-01-01.png">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我用一小时做了个健身小程序","description":"昨晚用 AI 加微信开发者工具，一小时把一个想了很久的健身小程序从想法做到了能跑通主流程的状态，873 个动作库和云端记录都接上了。","datePublished":"2026-05-19T15:01:16.000Z","dateModified":"2026-12-06T06:21:54.696Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/wechat-20260519-01.html"},"image":"https://wistbean.org/images/wechat/wechat-20260519-01-01.png"}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">我用一小时做了个健身小程序</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/AI与编程/" class="rk-crumb-link">#AI与编程</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2026-05-19T15:01:16.000Z">2026-05-19</time>
+      
+      <a href="/categories/AI与编程/" class="rk-meta-chip">AI与编程</a>
+      
+      <span class="rk-meta-chip">1518 字 · ~4 min</span>
+    </div>
+    <h1 class="rk-post-title">我用一小时做了个健身小程序</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#先看做出来的东西"><span class="post-toc-text">先看做出来的东西</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#跑通了主流程，也踩了两个坑"><span class="post-toc-text">跑通了主流程，也踩了两个坑</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#为什么现在一小时就能做出来"><span class="post-toc-text">为什么现在一小时就能做出来</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#只盯一条主路径，先跑起来再说"><span class="post-toc-text">只盯一条主路径，先跑起来再说</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#最后"><span class="post-toc-text">最后</span></a></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-wechat-20260519-01"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <p>昨晚我在电脑前打开了微信开发者工具。左侧屏幕是 AI 对话窗口，右侧是小程序预览，手边放着一杯已经半凉的红茶。忙完这一轮后，我把一个一直想做的健身小程序推到了可用状态，关电脑那一刻我心里只有一句话：</p>
+<blockquote>
+<p>“我靠，这效率放在以前我根本不敢想。”</p>
+</blockquote>
+<h2 id="先看做出来的东西"><a href="#先看做出来的东西" class="headerlink" title="先看做出来的东西"></a>先看做出来的东西</h2><p>先直接讲结果，看看做出来的东西长啥样。</p>
+<p>这个版本已经能完整跑通一条训练链路。用户先在目标设置页选择减脂或增肌，再确定场景是居家还是健身房，然后填每周训练天数、训练时长和器械偏好等。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260519-01-01.png" alt="目标设置页" title="">
+                </div>
+                <div class="image-caption">目标设置页</div>
+            </figure>
+
+<p>计划生成后直接进入「今日训练」：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260519-01-02.png" alt="今日训练页" title="">
+                </div>
+                <div class="image-caption">今日训练页</div>
+            </figure>
+
+<p>动作卡片可以点开看演示：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260519-01-03.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<h2 id="跑通了主流程，也踩了两个坑"><a href="#跑通了主流程，也踩了两个坑" class="headerlink" title="跑通了主流程，也踩了两个坑"></a>跑通了主流程，也踩了两个坑</h2><p>我当时专门做了一个小验证，免得自己被“看着挺像样”骗到。</p>
+<p>我在项目里跑了一次数据统计，动作库现在是 873 个动作，肌群筛选和关键词搜索都在，云端的关键流程也已经打通。这对我挺关键的，说明它不是那种只能截图看看的玩具，后面真能接着往里加东西。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260519-01-04.png" alt="动作库" title="">
+                </div>
+                <div class="image-caption">动作库</div>
+            </figure>
+
+<p>还有一个很现实的细节。我在训练中页用默认计划走完一轮，训练中可以按组推进，组间有倒计时，练完点下完成按钮后，记录页立刻出现新的一条训练记录，包含时长和完成组数。有这个反馈，我就知道这东西自己每天真能拿来用。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260519-01-05.png" alt="训练中页" title="">
+                </div>
+                <div class="image-caption">训练中页</div>
+            </figure>
+
+<p>中间其实也踩了两个小坑。第一个是动作卡片的信息层级太乱，我一眼看不到「今天到底练什么」，后来我把卡片重排成「指导-休息-今日全部训练动作」，看着就顺眼多了。</p>
+<p>第二个是组间倒计时一开始会被切页面打断，体验很割裂，后来我改成训练页内持续计时，不用来回跳转。别看都是小细节，但顺不顺手、能不能用下去，全看这些地方。</p>
+<h2 id="为什么现在一小时就能做出来"><a href="#为什么现在一小时就能做出来" class="headerlink" title="为什么现在一小时就能做出来"></a>为什么现在一小时就能做出来</h2><p>这件事真正值得聊的，倒不只是我一小时写了多少页面，而是为什么现在这种事变得这么顺手。</p>
+<p>我之前就发现，很多人做不出自己的东西，其实不缺想法，主要是以前动手的链条太长了。搭环境、学框架、搞数据、调交互，还有一堆兼容性细节，随便卡在一个地方就把热情磨没了。很多项目折在前两天，多半就是嫌太折腾、懒得继续往下推。</p>
+<p>AI 最实在的地方就在这：它把从冒出念头到做出第一版能用的东西中间那些脏活累活，直接砍掉了一大截。</p>
+<p>不过脑子还是得自己动，什么先做、什么后做、哪条流程必须先跑通，都得你自己拍板。AI 没法替你想明白，但它能把你已经想清楚的东西，飞快变成能跑的代码。</p>
+<p>还有一点我特别上瘾：用 AI 写代码，爽的倒不光是省时间，而是反馈太快了。你刚改个想法，代码和效果立马就出来了；卡住的地方随手一问就能接着往下推。这种随时有回应的节奏特别容易让人停不下来，用过就很难再回去以前那种一边搜博客一边复制粘贴的日子了。</p>
+<h2 id="只盯一条主路径，先跑起来再说"><a href="#只盯一条主路径，先跑起来再说" class="headerlink" title="只盯一条主路径，先跑起来再说"></a>只盯一条主路径，先跑起来再说</h2><p>前阵子我想做内容管理工具，当时列了一堆功能，最后在实现细节上反复打转，拖了两周，越拖越不想碰。昨天这个健身小程序我换了策略，只盯一条主路径：设置目标、看到计划、完成训练、留下记录。结果就是一小时做出了能用的版本，整个人心态都不一样了。以前是“估计又要烂尾”，现在想的是明天还能接着往里添功能。</p>
+<p>所以我觉得，如果你本来就喜欢折腾点产品、写写东西、做点实际交付，AI 带来的真不只是“快一点”而已，而是以前不敢碰、觉得太费劲的事，现在一个人也敢上手干了。</p>
+<p>我现在也学乖了，不上手就搞大而全：先花一小时做出个能跑的版本，后面每天顺手改一点。今天加个动作筛选，明天加个训练提醒，后天再把记录页画好看点。每天都能看到新变化，人就不会卡在原地不动。自己单干做东西，能一直看到正反馈才是最顶的动力。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>说到底，现在这个阶段，AI 对爱折腾、肯动手的人来说实在太香了。只要你把需求说得明白、主流程理得清楚，做出一个完全按自己心意来的小产品，真的没那么难了。</p>
+<p>从「我想做」到「我做出来了」这个过程，确实挺爽的。</p>
+<p>小程序：要克制——今日训练</p>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/wechat-20260519-01.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/独立开发/">独立开发</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/编程思考/">编程思考</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html&title=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html&title=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20260519-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/wechat-20260520-01.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">卖 Token 了..</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/wechat-20260130-05.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">现在的银行挺有意思的。</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html&title=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html&title=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E6%88%91%E7%94%A8%E4%B8%80%E5%B0%8F%E6%97%B6%E5%81%9A%E4%BA%86%E4%B8%AA%E5%81%A5%E8%BA%AB%E5%B0%8F%E7%A8%8B%E5%BA%8F%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20260519-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20260519-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAAAAACs8KCBAAACJUlEQVR42u3awW7rMAwEwPz/T/tdCzw43aWSApZGp8AVbI8PLEXy9YrXdbN+/vVuf7vn/50fWxgYGI9lXG/X3Z78zgns/e/374aBgXEOI3mJ/OUS8N2e92H69joGBgbG8p6EhIGBgfFZxuxQml/BwMDAmB1ik/2zsPunZ3EMDIwHMmaFs7/5/ZX+BgYGxqMYV7lmpf/kbtfCwsDA2JuRB7h8MCJJDfNPUzQVMDAwNmV87/iahNckZEcwDAyMrRl5KPze8ET+CX4BY2BgbMpYL+WvtwTa1BMDA+NMRn7Tlfr8bPwiKcxhYGCcxpgdKdvQvJJcvpL6HAYGxkaM/DF5QEwSx9ndfrmOgYGxKeP9rZM0MS+TzUJtlFBiYGAcwMgf0zYAVlqVRfEOAwPjAEab0iXXV5oB9aAYBgbG1oxZota2CtoPtBL0MTAw9mO0rcR8gGylht9+IAwMjBMYeUIWjT4s9xbrgy4GBsbWjORhsyttEJ/dp4jlGBgYD2dEymDn7CC6HsoxMDBOY7TNyLzd2DYb2hEQDAyMExj5+FeLydPEvC9Z57YYGBiPZVzlmo1NtK3Q5LNiYGCcw8hXm+S1R9/2oNuGaQwMjKcz8lfMw/R68te2PDEwME5gzIr4bcq4/h/gFomBgYGxfJhsD6V1+MbAwMAoU8OkMTlrZBadWAwMjO0YbSltZYBsNtjxsXIbBgbGAxkrkxpt6S15iTwcY2BgHMD4B0iniYfkf94UAAAAAElFTkSuQmCC" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/java-ssm-2-1.html">
+    
+    
+    <title>「2-1」什么是Maven，Maven的配置 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="教程,Java,Intellij IDEA,Java视频教程,项目实战,分布式,SSM,码农商城,Maven">
+    <meta name="description" content="SSM视频教程第2-1节:Maven的概念，Maven的配置   访问不了Youtube？1.点击搭建自己的ss并开启bbr快速上网教程轻松访问1080p高清Youtube视频。2.点击本节b站视频教程地址观看。  SSM视频教程第2-1节课程概要maven 项目管理提供了一套完整的构建生命周期的框架  整合工具自动的完成一些工程的基础构建配置   maven安装 配置好jdk的环境变量的 可以在">
+<meta name="keywords" content="Java, Java视频教程, 项目实战, 分布式, 教程, SSM, Maven, Intellij IDEA, 码农商城">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「2-1」什么是Maven，Maven的配置">
+<meta property="og:url" content="https://wistbean.org/java-ssm-2-1.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="SSM视频教程第2-1节:Maven的概念，Maven的配置   访问不了Youtube？1.点击搭建自己的ss并开启bbr快速上网教程轻松访问1080p高清Youtube视频。2.点击本节b站视频教程地址观看。  SSM视频教程第2-1节课程概要maven 项目管理提供了一套完整的构建生命周期的框架  整合工具自动的完成一些工程的基础构建配置   maven安装 配置好jdk的环境变量的 可以在">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:updated_time" content="2026-03-26T10:26:37.348Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="「2-1」什么是Maven，Maven的配置">
+<meta name="twitter:description" content="SSM视频教程第2-1节:Maven的概念，Maven的配置   访问不了Youtube？1.点击搭建自己的ss并开启bbr快速上网教程轻松访问1080p高清Youtube视频。2.点击本节b站视频教程地址观看。  SSM视频教程第2-1节课程概要maven 项目管理提供了一套完整的构建生命周期的框架  整合工具自动的完成一些工程的基础构建配置   maven安装 配置好jdk的环境变量的 可以在">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「2-1」什么是Maven，Maven的配置","description":"SSM视频教程第2-1节:Maven的概念，Maven的配置 访问不了Youtube？1.点击搭建自己的ss并开启bbr快速上网教程轻松访问1080p高清Youtube视频。2.点击本节b站视频教程地址观看。 SSM视频教程第2-1节课程概要maven 项目管理提供了一套完整的构建生命周期的框架 整合工具自动的完成一些","datePublished":"2018-08-29T09:25:22.000Z","dateModified":"2026-03-26T10:26:37.348Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/java-ssm-2-1.html"}}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">「2-1」什么是Maven，Maven的配置</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/Java/" class="rk-crumb-link">#Java</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2018-08-29T09:25:22.000Z">2018-08-29</time>
+      
+      <a href="/categories/Java/" class="rk-meta-chip">Java</a>
+      
+      <span class="rk-meta-chip">724 字 · ~2 min</span>
+    </div>
+    <h1 class="rk-post-title">「2-1」什么是Maven，Maven的配置</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程第2-1节-Maven的概念，Maven的配置"><span class="post-toc-text">SSM视频教程第2-1节:Maven的概念，Maven的配置</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程第2-1节课程概要"><span class="post-toc-text">SSM视频教程第2-1节课程概要</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#maven"><span class="post-toc-text">maven</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#maven安装"><span class="post-toc-text">maven安装</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#maven配置文件"><span class="post-toc-text">maven配置文件</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#maven特性"><span class="post-toc-text">maven特性</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程目录"><span class="post-toc-text">SSM视频教程目录</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#相关阅读"><span class="post-toc-text">相关阅读</span></a></li></ol></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-java-ssm-2-1"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <h1 id="SSM视频教程第2-1节-Maven的概念，Maven的配置"><a href="#SSM视频教程第2-1节-Maven的概念，Maven的配置" class="headerlink" title="SSM视频教程第2-1节:Maven的概念，Maven的配置"></a>SSM视频教程第2-1节:Maven的概念，Maven的配置</h1><iframe width="100%" height="315" src="https://www.youtube.com/embed/bhJQZaCCnTY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<blockquote>
+<p>访问不了Youtube？<br>1.点击<a href="https://wistbean.org/vultr-vps-bbr-ss.html">搭建自己的ss并开启bbr快速上网教程</a>轻松访问1080p高清Youtube视频。<br>2.点击<a href="https://www.bilibili.com/video/av26620582/" target="_blank" rel="noopener">本节b站视频教程地址</a>观看。</p>
+</blockquote>
+<h1 id="SSM视频教程第2-1节课程概要"><a href="#SSM视频教程第2-1节课程概要" class="headerlink" title="SSM视频教程第2-1节课程概要"></a>SSM视频教程第2-1节课程概要</h1><h2 id="maven"><a href="#maven" class="headerlink" title="maven"></a>maven</h2><ol>
+<li><p>项目管理<br>提供了一套完整的构建生命周期的框架</p>
+</li>
+<li><p>整合工具<br>自动的完成一些工程的基础构建配置</p>
+</li>
+</ol>
+<h2 id="maven安装"><a href="#maven安装" class="headerlink" title="maven安装"></a>maven安装</h2><ol>
+<li>配置好jdk的环境变量的</li>
+<li>可以在<a href="http://maven.apache.org/%E4%B8%8B%E8%BD%BDmaven" target="_blank" rel="noopener">http://maven.apache.org/下载maven</a></li>
+<li>配置一下maven的环境变量</li>
+<li>运行 mvn –version 校验是否安装成功。</li>
+</ol>
+<h2 id="maven配置文件"><a href="#maven配置文件" class="headerlink" title="maven配置文件"></a>maven配置文件</h2><ol>
+<li>配置镜像：</li>
+</ol>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;mirror&gt;</span><br><span class="line">    &lt;id&gt;alimaven&lt;/id&gt;</span><br><span class="line">    &lt;mirrorOf&gt;central&lt;/mirrorOf&gt;</span><br><span class="line">    &lt;name&gt;aliyun maven mirror&lt;/name&gt;</span><br><span class="line">    &lt;url&gt;http://maven.aliyun.com/nexus/content/groups/public/&lt;/url&gt;</span><br><span class="line">  &lt;/mirror&gt;</span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li>配置本地仓库</li>
+</ol>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;localRepository&gt;E:/mavenrepository&lt;/localRepository&gt;</span><br></pre></td></tr></table></figure>
+
+<h2 id="maven特性"><a href="#maven特性" class="headerlink" title="maven特性"></a>maven特性</h2><ol>
+<li>依赖管理</li>
+</ol>
+<ul>
+<li>jar包依赖</li>
+<li>工程间的依赖</li>
+<li>继承</li>
+<li>聚合</li>
+</ul>
+<ol start="2">
+<li>工程类型</li>
+</ol>
+<ul>
+<li>war包的项目</li>
+<li>jar包的项目</li>
+<li>pom工程</li>
+</ul>
+<h1 id="SSM视频教程目录"><a href="#SSM视频教程目录" class="headerlink" title="SSM视频教程目录"></a>SSM视频教程目录</h1><ul>
+<li><a href="https://wistbean.org/java-ssm-video.html#SSM%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B%E7%9B%AE%E5%BD%95">SSM视频教程目录</a></li>
+</ul>
+<!-- internal-links:start -->
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/java-ssm-2-2.html">「2-2」码农商城 SSM 系统所需的 Maven 模块简介</a></li>
+<li><a href="/java-ssm-2-3.html">「2-3」使用 InteliJ IDEA 创建 Maven 项目与相关配置</a></li>
+<li><a href="/java-ssm-2-4.html">「2-4」使用InteliJ IDEA 创建分布式多模块 Maven 项目</a><!-- internal-links:end --></li>
+</ul>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/java-ssm-2-1.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Intellij-IDEA/">Intellij IDEA</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java/">Java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java视频教程/">Java视频教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Maven/">Maven</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SSM/">SSM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/分布式/">分布式</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/教程/">教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/码农商城/">码农商城</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/项目实战/">项目实战</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html&title=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html&title=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-2-1.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/java-ssm-2-2.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">「2-2」码农商城 SSM 系统所需的 Maven 模块简介</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/java-ssm-1-4.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">「1-4」GitHub完全使用指南</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html&title=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html&title=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C2-1%E3%80%8D%E4%BB%80%E4%B9%88%E6%98%AFMaven%EF%BC%8CMaven%E7%9A%84%E9%85%8D%E7%BD%AE%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-2-1.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-2-1.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAAAAACKZ2kyAAABx0lEQVR42u3azaqDMBAG0L7/S3uhqwul9ptJxlo4WYlKPG7C/D0e8Tqe6/zp/3de77zeP99zaeHi4i5zj9OVgPKnvfdxcXG/xT0/vN5d52++I+YGXFzce3J7P5CHRLi4uL/LXTm2kn1wcXHvw823y3+jGgxtztVwcXEXuNWC6cT1YH0XFxe3yD1aa2Wfla/j4uJew81Dll4ztRoGRUkRLi7u5dykMNErnm4bzsDFxR3mTrRGkpQmT3s+BDe4uLgD3F5jtfpjeZskD7ZwcXGnuXkIMjda0ez84OLiDnN7w1h7h7eaZy0uLu5Wbi8cyRulObfcRMHFxR3mVg+UlYGtKvRtTxgXF3eMmwxDVBulyW8n+0dxGS4u7gC31/aoFj6qBdNmNxgXF3cTdzpdSUKcJTouLu4A9/wz66MYK+9/yNVwcXHHuNVSSLXM0RvbisqyuLi4Y9yjuFaKKb1JsQ8hDi4u7gA3X+tBz642DC4u7jXcXoEjOezWGy24uLjf5SYHUFJGyVOm5OjExcX9LW6ydd5WKSQ/uLi4N+P2GqV5QLM0M4KLizvAzZOfajkjb7hG4REuLu4l3A0d2pjbG7/YXN/FxcU92+cPoVm0e+Nd+usAAAAASUVORK5CYII=" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

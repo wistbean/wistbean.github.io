@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>wistbean</title>
+  
+  <subtitle>答应自己的事情，就要做到！</subtitle>
+  <link href="/atom.xml" rel="self"/>
+  
+  <link href="https://wistbean.org/"/>
+  <updated>2026-12-06T06:21:01.989Z</updated>
+  <id>https://wistbean.org/</id>
+  
+  <author>
+    <name>wistbean</name>
+    
+  </author>
+  
+  <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>我花了几千块，用 AI 打造了一个丝滑的健身小程序</title>
+    <link href="https://wistbean.org/wechat-20261108-01.html"/>
+    <id>https://wistbean.org/wechat-20261108-01.html</id>
+    <published>2026-11-08T11:01:15.000Z</published>
+    <updated>2026-12-06T06:21:01.989Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>是这样的，我想让我的小程序用起来更优美，舒服。于是我花了几千块，用 AI 给健身小程序画了几千张动作图。</p><p>但，其中一大半都是在翻车和返工。</p><p>主要是我一开始想的过于简单，我以为写好脚本和提示词，充好额度，丢给 AI，让它一口气把几百个动作都画完，我就可以去按摩了。</p><p>结果第一批动作画出来，基本全废了。</p><h2 id="1-先翻车"><a href="#1-先翻车" class="headerlink" title="1. 先翻车"></a>1. 先翻车</h2><p>其实实现起来不难，一段统一的风格提示词，加上每个动作的场景和姿势描述。每个动作出两张图，起始和结束，第二张在第一张的基础上只改姿势。小程序里把两张图来回切，就是一个”动图”。</p><p>关键在于得到的图要精准。</p><p>下面是第一版的杠铃深蹲，分别是起始和结束图。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-01.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-02.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>图是好看的，红色的股四头肌也标得很漂亮。但你再仔细看，结束图这张没有「蹲到底」，只是膝盖弯了一下，大腿离水平差得远，上半身和杠铃的位置跟左边几乎一样，根本没往下蹲。</p><p>健身动作的图，好看只是最低要求，姿势对不对才是关键。AI 不知道深蹲到底该蹲多深，尽管调了多次提示词，它也不知道卧推推到哪儿算结束。</p><p>类似的问题很多，一开始我自己写了个脚本自动写提示词直接批量跑，结果可想而知。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-03.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>哈哈哈卧槽了。</p><h2 id="2-再把「看图」这件事自动化"><a href="#2-再把「看图」这件事自动化" class="headerlink" title="2. 再把「看图」这件事自动化"></a>2. 再把「看图」这件事自动化</h2><p>重头再来，几百个动作，每个两张图，我没法一张张盯着看。所以先做了两层检查。</p><p>第一层是机器粗筛，用 Pillow 检查背景颜色有没有偏、两张图有没有几乎没变化、构图有没有漂移、人物离画面边缘够不够远。有问题的自动重跑，新结果更差就恢复旧的。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-04.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>第二层是我自己审。我写了一个本地小网页，每个动作并排放真人参考图和 AI 图，键盘上 V 是通过，X 是重做，一个动作一两秒，打叉的自动进重做列表。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-05.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><h2 id="3-给它一个标准答案"><a href="#3-给它一个标准答案" class="headerlink" title="3. 给它一个标准答案"></a>3. 给它一个标准答案</h2><p>粗筛能挡住崩坏的图，但是挡不住「好看但姿势是错的」。</p><p>我才反应过来：问题不在提示词写得不够细，而在我从头到尾都只用文字描述动作，没有给它一个参考标准。</p><p>于是先用真人照片当参考：</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-06.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>但效果不太行，后来换成另一个开源数据集里的 3D 解剖插图，姿势标准，机位固定，还自带红色高亮的肌肉。提示词也改成：把参考图里的人当成一副 3D 骨架，每个关节的角度、身体离凳子和地面的距离、器械的位置，都照着画，不许夸张。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-07.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>两个数据集的动作名字对不上，我又做了一个匹配确认页，人工核对哪个动作对应哪个参考，对不上的写进覆盖表，实在没有的就找相似动作替代。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-08.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><h2 id="4-鬼影事件"><a href="#4-鬼影事件" class="headerlink" title="4. 鬼影事件"></a>4. 鬼影事件</h2><p>用上参考图以后，大部分动作的质量上来了，但又冒出一种怪问题：有的图里模特多长了一只手，或者杠铃多出一根半透明的。</p><p>我对着参考图看了很久才发现，原图为了表现运动轨迹，画了半透明的残影，AI 把残影当成真东西，认认真真画了出来。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-09.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>解决办法是在提示词里加一整段「禁止鬼影」：只画一个实心的模特，一对手臂，一对腿，每件器械只有一份。再对参考图做清理。一口气重做了 44 个动作。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-10.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><h2 id="5-硬骨头，一个个磨"><a href="#5-硬骨头，一个个磨" class="headerlink" title="5. 硬骨头，一个个磨"></a>5. 硬骨头，一个个磨</h2><p>剩下的都是各有各的毛病：握法左右镜像反了，杠铃颜色一会儿黑一会儿银，引体向上的单杠画成两根，牧师凳弯举的凳子和手臂对不上。我只能一个动作一份补丁，改场景、改姿势要点、换参考帧，重跑再审，前后审了六轮。</p><p>有几个动作改了两三轮还是过不了，我最后选择换掉。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-11.png" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>承认 AI 画不好，比硬放一张错误的图在小程序里，对用户负责得多哈。</p><h2 id="6-最后的样子"><a href="#6-最后的样子" class="headerlink" title="6. 最后的样子"></a>6. 最后的样子</h2><p>最后一次完整审核，432 个动作全部打勾，再补了 16 个拉伸和有氧动作，一共 448 个。</p><p>下面是同一个俯卧撑，最终放进小程序的样子。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-12.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-13.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>白色模特，红色标出发力的肌肉，同一套背景，同一套光线。用户在小程序里点开任何一个动作，看到的都是这个风格。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-14.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261108-01-15.jpg" alt="" title="">                </div>                <div class="image-caption"></div>            </figure><p>这套图虽然花了几千块，但我觉得值得滴。</p><p>当然，还要做更多的优化，不过已经踩坑了，后续不用花那么多钱，我可以把精力都放在让它更好用上。</p><p>说回小程序本身，图只是其中一部分，我最想做的还是让不懂训练的人也能直接练明白。</p><p>把身高体重、目标和手头能用的器械填进去，AI 就能帮你把训练计划和饮食建议排出来。每天打开首页直接告诉你今天练什么，不用自己琢磨；点开训练就是一个动作一个动作带你做，看着标红的发力肌肉，起码知道这一下该用哪里的力。计时、记组数、休息倒计时也都帮你弄好了，休息最后 10 秒还会语音报数。练完会自动记下来，统计页里能看到力量趋势、练了哪些肌肉、哪些天坚持下来了。</p><p>我自己就是它的第一个用户，现在每次打开看到这些整整齐齐的动作图，确实更有动力把今天的训练做完。</p><p>如果你也想练个肌，欢迎来试试。用起来有什么不顺手，或者哪个动作的图看着还是不对，直接告诉我，我接着改。</p>]]></content>
+    
+    <summary type="html">
+    
+      花了几千块用 AI 给健身小程序画了 448 个动作的配套图，从一开始只靠提示词大翻车，到做自动质检网页、换 3D 参考图、修鬼影，前后审了六轮才把这套图磨出来。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="独立开发" scheme="https://wistbean.org/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>程序员或者某些领域的专业人士显得有些清高</title>
+    <link href="https://wistbean.org/wechat-20260714-02.html"/>
+    <id>https://wistbean.org/wechat-20260714-02.html</id>
+    <published>2026-07-14T09:52:55.000Z</published>
+    <updated>2026-12-06T06:20:56.933Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>程序员或者某些领域的专业人士显得有些清高，其实真不是坏人，纯粹是因为「年轻气盛加有点才华」。</p><p>谁还没个二十多岁，觉得自己写的代码能改变世界的时候呢？</p><p>等在社会上被多毒打几年，或者年纪上去了，自然就懂得低头了。</p>]]></content>
+    
+    <summary type="html">
+    
+      程序员显得有些清高其实不是坏人，纯粹是年轻气盛加有点才华，等被社会多毒打几年、年纪上去了自然就懂得低头了。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>之前怕浏览器的记录被人看到，现在更怕自己跟 AI 的聊天记录被人看到。</title>
+    <link href="https://wistbean.org/wechat-20260714-01.html"/>
+    <id>https://wistbean.org/wechat-20260714-01.html</id>
+    <published>2026-07-13T17:05:57.000Z</published>
+    <updated>2026-12-06T06:20:56.926Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>之前怕浏览器的记录被人看到，现在更怕自己跟 AI 的聊天记录被人看到。</p><p>浏览记录是我做过了什么，跟 AI 的聊天记录是我正在成为什么。</p><p>我跟 AI 的聊天，比跟任何人说话都更加接近真实。</p><p>这么说吧，浏览记录被人看到，尴尬的是我。而跟 AI 的聊天记录被人看到，尴尬的是我整个人格。</p>]]></content>
+    
+    <summary type="html">
+    
+      浏览记录是我做过了什么，跟 AI 的聊天记录是我正在成为什么。浏览器记录尴尬的是我，AI 聊天记录尴尬的是我整个人格。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>看到有人吐槽去 DeepSeek 面试而被面试官轻视。</title>
+    <link href="https://wistbean.org/wechat-20260707-01.html"/>
+    <id>https://wistbean.org/wechat-20260707-01.html</id>
+    <published>2026-07-07T10:09:33.000Z</published>
+    <updated>2026-12-06T06:20:56.920Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>看到有人吐槽去 DeepSeek 面试而被面试官轻视。</p><p>让我想起年轻的时候我也遇到过面试官的恶劣态度，当时的我愤怒的对着面试官说了句「你什么态度」后转身离去。</p><p>很多大厂的基中层面试官，天天在平台里待久了，真以为平台的成功全靠自己呢。</p><p>一出来面试，那股子居高临下的「爹味」和「登味」扑面而来。遇到真正有实力的业界大牛，他们不仅没有起码的尊重，反而因为看不懂对方的高级业务，一味死抠或者当场让人「自证清白」。</p><p>这是哪门子招人啊，这纯粹是借着公司的名头满足自己的权欲和自卑感罢了。</p>]]></content>
+    
+    <summary type="html">
+    
+      看到有人吐槽去 DeepSeek 面试被轻视，聊起大厂基中层面试官在平台待久了产生的「爹味」「登味」和居高临下的傲慢。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>会所是个好地方。</title>
+    <link href="https://wistbean.org/wechat-20260706-01.html"/>
+    <id>https://wistbean.org/wechat-20260706-01.html</id>
+    <published>2026-07-05T17:04:32.000Z</published>
+    <updated>2026-12-06T06:20:56.914Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>会所是个好地方。</p><p>有时候出去外面玩，开个房就得几百块，还不如直接去会所，花差不多的钱，但是可以在里面泡澡，吃吃喝喝，躺着看看电影听听歌，无聊就跟美女聊聊天，累了就找人按按摩，想睡觉让人拉床被子盖着睡…</p><p>多好，多好啊！</p>]]></content>
+    
+    <summary type="html">
+    
+      出去玩开个房就得几百块，还不如直接去会所，花差不多的钱能泡澡、吃喝、看电影、聊天按摩还能盖被子睡觉。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+      <category term="生活感悟" scheme="https://wistbean.org/tags/%E7%94%9F%E6%B4%BB%E6%84%9F%E6%82%9F/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Claude 被爆出采用文本隐写手段封杀中国用户。</title>
+    <link href="https://wistbean.org/wechat-20260701-01.html"/>
+    <id>https://wistbean.org/wechat-20260701-01.html</id>
+    <published>2026-07-01T13:07:14.000Z</published>
+    <updated>2026-12-06T06:20:56.908Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>Claude 被爆出采用文本隐写手段封杀中国用户。</p><p>简单来说，如果你是中国用户在偷偷使用 Claude，会被隐秘监控识别。</p><p>通过你的 base_url，时区等进行判断，如果你是中国用户，那么提示词会被特殊处理，但是你自己完全不知道，例如 ‘ 会被替换成编码不同但是人眼看起来完全一样的 ‘。</p><p>总之就是神不知鬼不觉的把你识别一波，然后把你的提示词加上暗水印，服务器收到后判断到你是中国用户就把你封了。</p><p>那么，安装 360 有用吗？</p>]]></content>
+    
+    <summary type="html">
+    
+      Claude 被爆出通过 base_url 和时区识别中国用户，并在提示词里做文本隐写加暗水印来封号。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>我把手机里的短视频软件设置了「每天使用时长限制」</title>
+    <link href="https://wistbean.org/wechat-20260629-01.html"/>
+    <id>https://wistbean.org/wechat-20260629-01.html</id>
+    <published>2026-06-29T05:52:47.000Z</published>
+    <updated>2026-12-06T06:20:56.902Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>我把手机里的短视频软件设置了「每天使用时长限制」，甚至还设置了「每次打开都需要人脸识别才能启动」，为的是避免浪费太多时间在这些奶头乐上。</p><p>有时候刷着刷着，手机突然弹出窗口告诉我使用时间到了，可我还是忍不住选择把使用时间拉长。每每过后我都感到很是羞耻。</p>]]></content>
+    
+    <summary type="html">
+    
+      给手机短视频软件设了每天使用时长限制和每次打开人脸识别，结果弹出时间到了还是忍不住延长时间，事后很是羞耻。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>前两天，我自动联系了一位许久未见的女性朋友吃饭。</title>
+    <link href="https://wistbean.org/wechat-20260627-01.html"/>
+    <id>https://wistbean.org/wechat-20260627-01.html</id>
+    <published>2026-06-27T05:09:26.000Z</published>
+    <updated>2026-12-06T06:20:56.895Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>前两天，我自动联系了一位许久未见的女性朋友吃饭。</p><p>在此之前，我已经许久没有和女性朋友单独吃饭了。我们之间没有任何目的性，就是简单的聊聊天，我能体会到她的知性，温柔。我想她也能体会到我的帅气和才华。</p><p>吃完饭，我们便各自散去，也不刻意联系。</p><p>这种在成年世界里不占有，不期待，同时保留些许体面又纯粹的感觉，甚好。</p>]]></content>
+    
+    <summary type="html">
+    
+      前两天约了一位许久未见的女性朋友单独吃饭，没有目的性，就是简单聊聊天，吃完各自散去，不占有也不期待。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>兄弟们注意咯，最近有些妹纸流行「崩老头」。</title>
+    <link href="https://wistbean.org/wechat-20260624-01.html"/>
+    <id>https://wistbean.org/wechat-20260624-01.html</id>
+    <published>2026-06-23T16:59:58.000Z</published>
+    <updated>2026-12-06T06:20:56.889Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>兄弟们注意咯，最近有些妹纸流行「崩老头」。</p><p>一些年轻女性，甚至背后是一整个团伙，专门找 30-50 岁的老头来崩，她们会有整套的暧昧话术黏你，给你制造虚假的亲密来博取你的好感。</p><p>然后高频次但是小额的找你要红包，走的就是一个薄利多销，比如叫你转红包给她买杯奶茶，点个外卖啥的…从来不会跟你要大额，通常都是几十块几十块的崩。</p><p>关键就在这，很多老头碍于面子以及觉得小钱无所谓就给了。</p><p>殊不知，人家赚的比你的工资多得多。</p>]]></content>
+    
+    <summary type="html">
+    
+      最近有些妹纸流行「崩老头」，靠暧昧话术黏着 30-50 岁的老头，高频小额要红包，薄利多销赚得比你工资还多。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>小明想通过 AI 赚钱。</title>
+    <link href="https://wistbean.org/wechat-20260623-01.html"/>
+    <id>https://wistbean.org/wechat-20260623-01.html</id>
+    <published>2026-06-22T16:09:21.000Z</published>
+    <updated>2026-12-06T06:20:56.882Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>小明想通过 AI 赚钱。</p><p>于是花钱搞了能上牛逼的网，办信用卡买了 AI 会员，充了 Token，兴致勃勃的搓了一个自以为屌炸天的 APP，交了年费上了架，坐等爆火收钱。</p><p>可是发现下载的只有自己，不甘心的他觉得肯定是哪里出了问题，于是花了 9999 加入了 AI 创业社群，问了大师，大师说：小伙子你很有执行力，已经很不错了，建议把名字改为「天罡·混沌·大模型·Pro Max·至尊版」。</p><p>果不其然，下载量从 1 变成了 0。</p><p>小明愣了三分钟，然后哈哈大笑了起来，这笑声比他 APP 的日活还热闹。</p><p>笑完后，他把这段经历写成了简历，投给了大师的机构。</p><p>第二天直接被录用..</p><p>入职后他才发现，公司两百人，全是他当初那个群的群友。</p>]]></content>
+    
+    <summary type="html">
+    
+      小明想通过 AI 赚钱，花钱买会员、搓 APP 上架，结果只有自己下载，最后却靠这段经历进了大师的机构。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>雷军在做手机的时候，对标 iPhone，做汽车的时候，对标特斯拉和保时捷。</title>
+    <link href="https://wistbean.org/wechat-20260620-01.html"/>
+    <id>https://wistbean.org/wechat-20260620-01.html</id>
+    <published>2026-06-20T11:00:36.000Z</published>
+    <updated>2026-12-06T06:11:39.117Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>雷军在做手机的时候，对标 iPhone，做汽车的时候，对标特斯拉和保时捷。</p><p>在他看来，将他们从「神坛」拉下来，进行拆解，然后做出「同等体验的感觉，但是价格极具性价比」。</p><p>这似乎是一条高效的成功路径。</p><p>除了对标产品，他还要模仿马斯克，乔布斯，黄仁勋等的穿搭和一些行为方式。这样可以让你觉得「小米就是苹果」，「发布会就是顶级的」，「雷军就是和顶级领袖一样的」…，营造出一种「我和巨头一样，但是更便宜」的感觉。</p><p>可是，现在越来越多人不买账了，总有一种被愚弄了的感觉。</p>]]></content>
+    
+    <summary type="html">
+    
+      雷军在做手机的时候，对标 iPhone，做汽车的时候，对标特斯拉和保时捷。 在他看来，将他们从「神坛」拉下来，进行拆解，然后做出「同等体验的感觉，但是价格极具性价比」。 这似乎是一条高效的成功路径。 除了对标产品，他还要模仿马斯克，乔...
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>今天才知道，只能说「端午节安康」不能说「端午节快乐」是个谣言。</title>
+    <link href="https://wistbean.org/wechat-20260619-01.html"/>
+    <id>https://wistbean.org/wechat-20260619-01.html</id>
+    <published>2026-06-19T05:11:21.000Z</published>
+    <updated>2026-12-06T06:11:39.117Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>今天才知道，只能说「端午节安康」不能说「端午节快乐」是个谣言。</p><p>那就祝你们：端午节牛逼！</p>]]></content>
+    
+    <summary type="html">
+    
+      今天才知道，只能说「端午节安康」不能说「端午节快乐」是个谣言。 那就祝你们：端午节牛逼！
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>现在的职场人真惨，除了要提防被裁，还得自费上班，自的是什么费</title>
+    <link href="https://wistbean.org/wechat-20260618-01.html"/>
+    <id>https://wistbean.org/wechat-20260618-01.html</id>
+    <published>2026-06-18T13:29:10.000Z</published>
+    <updated>2026-12-06T06:11:39.116Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>现在的职场人真惨，除了要提防被裁，还得自费上班，自的是什么费？当然是 Token 充值费咯。</p><p>因为你已经离不开 AI，所以你得用钱买 Token，让它帮你工作赚钱，然后赚来的钱又得买 Token，如此循环…</p><p>你负责掏钱，AI 负责干活，老板负责坐享其成😁</p>]]></content>
+    
+    <summary type="html">
+    
+      现在的职场人真惨，除了要提防被裁，还得自费上班，自的是什么费？当然是 Token 充值费咯。 因为你已经离不开 AI，所以你得用钱买 Token，让它帮你工作赚钱，然后赚来的钱又得买 Token，如此循环... 你负责掏钱，AI 负责...
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>你对 AI 会经常说：「请」，「谢谢」，「麻烦」，「辛苦」...</title>
+    <link href="https://wistbean.org/wechat-20260616-01.html"/>
+    <id>https://wistbean.org/wechat-20260616-01.html</id>
+    <published>2026-06-16T10:21:25.000Z</published>
+    <updated>2026-12-06T06:11:39.116Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>你对 AI 会经常说：「请」，「谢谢」，「麻烦」，「辛苦」…</p><p>还是经常会对它说：「你是傻逼吧？」，「操你妈的」，「你能不能行？」…</p><p>可是，AI 并没有感情，所以，你的谩骂或者礼貌，其实是对着自己的。</p>]]></content>
+    
+    <summary type="html">
+    
+      你对 AI 会经常说：「请」，「谢谢」，「麻烦」，「辛苦」... 还是经常会对它说：「你是傻逼吧？」，「操你妈的」，「你能不能行？」... 可是，AI 并没有感情，所以，你的谩骂或者礼貌，其实是对着自己的。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>我以前电脑只装 Linux 系统</title>
+    <link href="https://wistbean.org/wechat-20260613-01.html"/>
+    <id>https://wistbean.org/wechat-20260613-01.html</id>
+    <published>2026-06-13T15:53:41.000Z</published>
+    <updated>2026-12-06T06:11:39.116Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>我以前电脑只装 Linux 系统，编辑只用 Vim，在里面还装了各种花里胡哨的插件，hjkl 等快捷键已经刻进了骨髓，对有界面的客户端看都不看一眼，鼠标也懒得用。</p><p>但其实，更多的是为了装逼。</p><p>现在无所谓了，Win 有 Win 的好，Mac 有 Mac 的好，工具是为了提高生产力的，能解决问题就行了。</p><p>想想拿个笔记本在咖啡厅开着 terminal，界面弄得青一块紫一块，哗啦啦跑一堆字符…还是有点脸红的🤦♂️</p>]]></content>
+    
+    <summary type="html">
+    
+      我以前电脑只装 Linux 系统，编辑只用 Vim，在里面还装了各种花里胡哨的插件，hjkl 等快捷键已经刻进了骨髓，对有界面的客户端看都不看一眼，鼠标也懒得用。 但其实，更多的是为了装逼。 现在无所谓了，Win 有 Win 的好，M...
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>真球迷：看战术，看跑位，看速度。</title>
+    <link href="https://wistbean.org/wechat-20260612-01.html"/>
+    <id>https://wistbean.org/wechat-20260612-01.html</id>
+    <published>2026-06-12T04:58:08.000Z</published>
+    <updated>2026-12-06T06:11:39.115Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>真球迷：看战术，看跑位，看速度。</p><p>伪球迷：看C罗，看梅西，看肌肉。</p><p>我： 看赔率。</p>]]></content>
+    
+    <summary type="html">
+    
+      真球迷：看战术，看跑位，看速度。 伪球迷：看C罗，看梅西，看肌肉。 我： 看赔率。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>分享一个 AI 的密钥</title>
+    <link href="https://wistbean.org/wechat-20260611-01.html"/>
+    <id>https://wistbean.org/wechat-20260611-01.html</id>
+    <published>2026-06-10T18:40:14.000Z</published>
+    <updated>2026-12-06T06:11:39.115Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>分享一个 AI 的密钥：</p><p>sk-jintianfengkuangxingqisivwo50xiexie</p>]]></content>
+    
+    <summary type="html">
+    
+      分享一个 AI 的密钥： sk-jintianfengkuangxingqisivwo50xiexie
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="技术随笔" scheme="https://wistbean.org/tags/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>你说现在的公司还会招开发专业的应届毕业生吗？</title>
+    <link href="https://wistbean.org/wechat-20260608-01.html"/>
+    <id>https://wistbean.org/wechat-20260608-01.html</id>
+    <published>2026-06-07T16:04:06.000Z</published>
+    <updated>2026-12-06T06:11:39.115Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>你说现在的公司还会招开发专业的应届毕业生吗？</p><p>估计很悬，大部分公司需要的是有多年开发经验的且会使用 AI 编程的了，更多的是需要你知道如何调试和把控项目代码质量。</p><p>而没什么工作经验的毕业生在他们眼里还不如自己 Agent 来的好用省事。</p><p>那么他们应该怎么办呢？送外卖吧，好像也只能这样了。</p>]]></content>
+    
+    <summary type="html">
+    
+      你说现在的公司还会招开发专业的应届毕业生吗？ 估计很悬，大部分公司需要的是有多年开发经验的且会使用 AI 编程的了，更多的是需要你知道如何调试和把控项目代码质量。 而没什么工作经验的毕业生在他们眼里还不如自己 Agent 来的好用省事...
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>以前我写的作文经常会被老师拿在课堂上当优秀作文念给同学们听</title>
+    <link href="https://wistbean.org/wechat-20260607-02.html"/>
+    <id>https://wistbean.org/wechat-20260607-02.html</id>
+    <published>2026-06-07T09:00:53.000Z</published>
+    <updated>2026-12-06T06:11:39.115Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>以前我写的作文经常会被老师拿在课堂上当优秀作文念给同学们听，但是每次拿去参赛都无法获得好的名次。</p><p>我和语文老师都百思不得其解。</p><p>后来想想，可能就是只有我的老师喜欢我的文字，再加上我外貌形象的加持，在她的心里会额外加分。</p>]]></content>
+    
+    <summary type="html">
+    
+      以前我写的作文经常会被老师拿在课堂上当优秀作文念给同学们听，但是每次拿去参赛都无法获得好的名次。 我和语文老师都百思不得其解。 后来想想，可能就是只有我的老师喜欢我的文字，再加上我外貌形象的加持，在她的心里会额外加分。
+    
+    </summary>
+    
+      <category term="个人观点" scheme="https://wistbean.org/categories/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+    
+      <category term="个人观点" scheme="https://wistbean.org/tags/%E4%B8%AA%E4%BA%BA%E8%A7%82%E7%82%B9/"/>
+    
+      <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
+    
+      <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>一人公司，说白了就是一个人干所有活呗？</title>
+    <link href="https://wistbean.org/wechat-20260607-01.html"/>
+    <id>https://wistbean.org/wechat-20260607-01.html</id>
+    <published>2026-06-06T16:12:51.000Z</published>
+    <updated>2026-12-06T06:11:39.114Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>：一人公司，说白了就是一个人干所有活呗？</p><p>：有 AI 有 Agent 帮忙干活！</p><p>：哦，那请问你的商业模式是？</p><p>：卖一人公司的课程呀！</p>]]></content>
+    
+    <summary type="html">
+    
+      ：一人公司，说白了就是一个人干所有活呗？ ：有 AI 有 Agent 帮忙干活！ ：哦，那请问你的商业模式是？ ：卖一人公司的课程呀！
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
+    
+      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
+    
+  </entry>
+  
+</feed>

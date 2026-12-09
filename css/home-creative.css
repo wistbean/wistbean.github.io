@@ -1,0 +1,1063 @@
+/* ==========================================================================
+   wistbean.org — Geek / Neo-Brutalist Editorial Homepage (restless.ai style)
+   Homepage-specific layout & section styles; shared tokens/chrome in geek-theme.css
+   ========================================================================== */
+
+/* Override Indigo main container padding/spacing on homepage only */
+body.wb-home-active #main {
+  background: var(--rk-paper);
+  min-height: 100vh;
+}
+
+body.wb-home-active .container.body-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Core Wrapper & Homepage Editorial Primitives
+   -------------------------------------------------------------------------- */
+.rk-home {
+  width: 100%;
+  background: var(--rk-paper);
+  color: var(--rk-ink);
+  overflow-x: hidden;
+  padding-top: 56px; /* space for fixed 56px #header */
+}
+
+.rk-home *,
+.rk-home *::before,
+.rk-home *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+.rk-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.rk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid #141414;
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.rk-btn-primary {
+  background: #141414;
+  color: var(--rk-accent);
+}
+
+.rk-btn-primary:hover {
+  background: var(--rk-accent);
+  color: #141414;
+}
+
+.rk-btn-secondary {
+  background: #ffffff;
+  color: #141414;
+}
+
+.rk-btn-secondary:hover {
+  background: var(--rk-accent);
+  color: #141414;
+}
+
+.rk-rule-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.rk-rule-title h2 {
+  margin: 0;
+  font-family: var(--rk-font-mono);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rk-rule-line {
+  flex: 1;
+  height: 1px;
+  background: #141414;
+  min-width: 24px;
+}
+
+.rk-hl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 4px;
+  background: #141414;
+  color: var(--rk-accent);
+  position: relative;
+}
+
+.rk-cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 0.92em;
+  background: var(--rk-accent);
+  vertical-align: middle;
+  animation: rk-blink 1s step-end infinite;
+}
+
+@keyframes rk-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Top Control Strip & Hero Section
+   -------------------------------------------------------------------------- */
+.rk-top-strip {
+  border-bottom: 1px solid #141414;
+  background: var(--rk-surface);
+}
+
+.rk-top-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+}
+
+.rk-status-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rk-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #141414;
+  box-shadow: 0 0 0 2px var(--rk-accent);
+}
+
+.rk-controls-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rk-bgm-btn {
+  appearance: none;
+  border: 1px solid #141414;
+  background: #ffffff;
+  color: #141414;
+  padding: 4px 10px;
+  font-family: var(--rk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rk-bgm-btn.is-playing {
+  background: var(--rk-accent);
+}
+
+/* Hero Main */
+.rk-hero {
+  padding: 48px 0 36px;
+  background:
+    linear-gradient(to right, rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.rk-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rk-alias-btn {
+  appearance: none;
+  border: 1px solid #141414;
+  background: #ffffff;
+  color: #141414;
+  padding: 4px 12px;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rk-alias-btn:hover {
+  background: var(--rk-accent);
+}
+
+.rk-alias-tag {
+  color: #555555;
+  font-weight: 400;
+}
+
+.rk-hero-title {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #141414;
+}
+
+.rk-hero-lead {
+  max-width: 780px;
+  margin: 0 0 28px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
+  color: #262626;
+}
+
+.rk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.rk-cmd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid #141414;
+  background: #ffffff;
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rk-cmd-pill:hover {
+  background: var(--rk-surface);
+}
+
+.rk-cmd-prefix {
+  color: #666666;
+}
+
+.rk-cmd-copy-state {
+  padding: 2px 6px;
+  background: var(--rk-accent);
+  border: 1px solid #141414;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Live Packet Stream (3 Horizontal Marquee Tracks)
+   -------------------------------------------------------------------------- */
+.rk-stream-box {
+  border-top: 1px solid #141414;
+  border-bottom: 1px solid #141414;
+  background: #ffffff;
+}
+
+.rk-stream-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+}
+
+.rk-stream-badge-col {
+  border-right: 1px solid #141414;
+  background: #0b0e11;
+  color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--rk-font-mono);
+}
+
+.rk-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rk-accent);
+}
+
+.rk-active-led {
+  width: 8px;
+  height: 8px;
+  background: var(--rk-accent);
+  display: inline-block;
+  animation: rk-blink 1.4s step-end infinite;
+}
+
+.rk-stream-caption {
+  font-size: 11px;
+  color: #9aa4b2;
+  line-height: 1.4;
+}
+
+.rk-stream-tracks {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rk-marquee-row {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  overflow: hidden;
+  padding: 9px 0;
+  white-space: nowrap;
+}
+
+.rk-marquee-row:last-child {
+  border-bottom: 0;
+}
+
+.rk-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+  animation: rk-scroll-left 34s linear infinite;
+}
+
+.rk-marquee-row.is-reverse .rk-marquee-track {
+  animation: rk-scroll-right 38s linear infinite;
+}
+
+.rk-marquee-row:hover .rk-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes rk-scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes rk-scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.rk-packet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #141414;
+  background: #ffffff;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  color: #141414;
+}
+
+.rk-packet.is-accent {
+  background: var(--rk-accent);
+  font-weight: 700;
+}
+
+.rk-packet.is-dark {
+  background: #141414;
+  color: #ffffff;
+}
+
+/* 4-Column Telemetry Strip */
+.rk-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #141414;
+  background: #ffffff;
+}
+
+.rk-telemetry-cell {
+  padding: 18px 20px;
+  border-right: 1px solid #141414;
+}
+
+.rk-telemetry-cell:last-child {
+  border-right: 0;
+}
+
+.rk-telemetry-label {
+  font-family: var(--rk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #555555;
+  margin-bottom: 6px;
+}
+
+.rk-telemetry-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #141414;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Section Spacing
+   -------------------------------------------------------------------------- */
+.rk-section {
+  padding: 64px 0;
+  border-bottom: 1px solid #141414;
+}
+
+/* --------------------------------------------------------------------------
+   ABOUT ME: Split Prose + Yellow Radial Perspective Wireframe Card
+   -------------------------------------------------------------------------- */
+.rk-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.rk-story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rk-story-block {
+  border: 1px solid #141414;
+  background: #ffffff;
+  padding: 20px 22px;
+}
+
+.rk-story-kicker {
+  font-family: var(--rk-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--rk-accent);
+  border: 1px solid #141414;
+}
+
+.rk-story-block p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1f1f1f;
+}
+
+/* Yellow Radial Perspective Card */
+.rk-yellow-card {
+  position: relative;
+  border-left: 1px solid #141414;
+  border-right: 1px solid #141414;
+  border-top: 10px solid #141414;
+  border-bottom: 10px solid #141414;
+  background: var(--rk-yellow);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.rk-yellow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.32;
+}
+
+.rk-yellow-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rk-spec-list {
+  border: 1px solid #141414;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.rk-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #141414;
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+}
+
+.rk-spec-row:last-child {
+  border-bottom: 0;
+}
+
+.rk-spec-key {
+  color: #555555;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.rk-spec-val {
+  text-align: right;
+  font-weight: 700;
+  color: #141414;
+}
+
+/* --------------------------------------------------------------------------
+   TWO MODES Interactive Dark Terminal (#0b0e11)
+   -------------------------------------------------------------------------- */
+.rk-modes-section {
+  background: var(--rk-surface);
+}
+
+.rk-terminal-shell {
+  border: 1px solid #141414;
+  background: var(--rk-terminal);
+  color: #e6edf3;
+}
+
+.rk-terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #2b323b;
+  background: #141920;
+}
+
+.rk-traffic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rk-dot {
+  width: 11px;
+  height: 11px;
+  border: 1px solid #000000;
+  display: inline-block;
+}
+
+.rk-dot-r { background: #ff5f56; }
+.rk-dot-y { background: #ffbd2e; }
+.rk-dot-g { background: #27c93f; }
+
+.rk-term-title-pill {
+  padding: 3px 12px;
+  border: 1px solid #3c4654;
+  background: #0b0e11;
+  color: #c9d1d9;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+}
+
+.rk-mode-tabs {
+  display: inline-flex;
+  border: 1px solid #3c4654;
+}
+
+.rk-mode-tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #3c4654;
+  padding: 7px 14px;
+  background: #0b0e11;
+  color: #9aa4b2;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rk-mode-tab:last-child {
+  border-right: 0;
+}
+
+.rk-mode-tab.is-active {
+  background: var(--rk-accent);
+  color: #141414;
+}
+
+.rk-terminal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.rk-mode-pane {
+  padding: 24px;
+  border-right: 1px solid #2b323b;
+}
+
+.rk-mode-headline {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rk-mode-desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #c9d1d9;
+}
+
+.rk-mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rk-mode-action-btn {
+  appearance: none;
+  border: 1px solid var(--rk-accent);
+  background: transparent;
+  color: var(--rk-accent);
+  padding: 7px 12px;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rk-mode-action-btn:hover {
+  background: var(--rk-accent);
+  color: #141414;
+}
+
+.rk-console-log {
+  padding: 20px 24px;
+  font-family: var(--rk-font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  background: #07090b;
+  min-height: 220px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.rk-log-line {
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.rk-log-ts {
+  color: #6e7681;
+  margin-right: 8px;
+}
+
+.rk-log-tag {
+  color: var(--rk-accent);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   PRINCIPLES + MOTTO BAR
+   -------------------------------------------------------------------------- */
+.rk-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.rk-principle-card {
+  border: 1px solid #141414;
+  background: #ffffff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rk-principle-num {
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 8px;
+  background: var(--rk-accent);
+  border: 1px solid #141414;
+}
+
+.rk-principle-card h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.rk-principle-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #333333;
+}
+
+.rk-motto-bar {
+  border: 1px solid #141414;
+  background: #141414;
+  color: #ffffff;
+  padding: 28px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rk-motto-main {
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 800;
+  color: var(--rk-accent);
+  letter-spacing: -0.01em;
+}
+
+.rk-motto-sub {
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  color: #d0d7de;
+}
+
+/* --------------------------------------------------------------------------
+   BLOG STREAM (Latest 6 Posts)
+   -------------------------------------------------------------------------- */
+.rk-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #141414;
+  border-left: 1px solid #141414;
+  margin-bottom: 24px;
+}
+
+.rk-post-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px;
+  border-right: 1px solid #141414;
+  border-bottom: 1px solid #141414;
+  background: #ffffff;
+  color: #141414;
+  text-decoration: none;
+  transition: background-color 0.14s ease;
+}
+
+.rk-post-card:hover {
+  background: var(--rk-accent);
+}
+
+.rk-post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+}
+
+.rk-post-index {
+  padding: 2px 7px;
+  background: #141414;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.rk-post-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #141414;
+}
+
+.rk-post-excerpt {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #3a3a3a;
+}
+
+.rk-post-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   CONNECT SECTION: Overlapping Dark macOS Terminal + Pink Wireframe Card
+   -------------------------------------------------------------------------- */
+.rk-connect-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.rk-connect-terminal {
+  border: 1px solid #141414;
+  background: #0b0e11;
+  color: #e6edf3;
+  position: relative;
+  z-index: 2;
+}
+
+.rk-connect-term-body {
+  padding: 20px;
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.rk-pixel-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+  margin: 14px 0;
+}
+
+.rk-pixel-bars span {
+  flex: 1;
+  background: var(--rk-mint);
+  display: block;
+  animation: rk-bar-pulse 1.6s steps(4, end) infinite;
+}
+
+.rk-pixel-bars span:nth-child(2n) {
+  animation-delay: 0.25s;
+}
+
+.rk-pixel-bars span:nth-child(3n) {
+  animation-delay: 0.55s;
+}
+
+@keyframes rk-bar-pulse {
+  0%, 100% { height: 25%; opacity: 0.5; }
+  50% { height: 95%; opacity: 1; }
+}
+
+.rk-pink-card {
+  position: relative;
+  border-left: 1px solid #141414;
+  border-right: 1px solid #141414;
+  border-top: 10px solid #141414;
+  border-bottom: 10px solid #141414;
+  background: var(--rk-pink);
+  padding: 28px 26px;
+  overflow: hidden;
+}
+
+.rk-pink-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.24;
+}
+
+.rk-pink-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.rk-pink-inner h3 {
+  margin: 12px 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #141414;
+}
+
+.rk-pink-inner p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #141414;
+}
+
+.rk-channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rk-channel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #141414;
+  background: #ffffff;
+  color: #141414;
+  text-decoration: none;
+  font-family: var(--rk-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.rk-channel-item:hover {
+  background: #141414;
+  color: var(--rk-accent);
+}
+
+.rk-channel-badge {
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Giant Monochrome Wordmark Band
+   -------------------------------------------------------------------------- */
+.rk-wordmark-band {
+  padding: 36px 0 28px;
+  background: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.rk-wordmark-text {
+  font-family: var(--rk-font-mono);
+  font-size: clamp(48px, 12vw, 156px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #141414;
+  user-select: none;
+}
+
+.rk-wordmark-note {
+  margin-top: 12px;
+  font-family: var(--rk-font-mono);
+  font-size: 12px;
+  color: #555555;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .rk-stream-grid,
+  .rk-about-grid,
+  .rk-terminal-body,
+  .rk-connect-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-stream-badge-col {
+    border-right: 0;
+    border-bottom: 1px solid #141414;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rk-mode-pane {
+    border-right: 0;
+    border-bottom: 1px solid #2b323b;
+  }
+
+  .rk-telemetry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rk-telemetry-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .rk-telemetry-cell:nth-child(-n+2) {
+    border-bottom: 1px solid #141414;
+  }
+
+  .rk-principles-grid,
+  .rk-posts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .rk-container {
+    padding: 0 16px;
+  }
+
+  .rk-hero {
+    padding: 32px 0 28px;
+  }
+
+  .rk-telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rk-telemetry-cell {
+    border-right: 0;
+    border-bottom: 1px solid #141414;
+  }
+
+  .rk-telemetry-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .rk-section {
+    padding: 44px 0;
+  }
+
+  .rk-channel-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-cursor,
+  .rk-active-led,
+  .rk-marquee-track,
+  .rk-pixel-bars span {
+    animation: none !important;
+  }
+}

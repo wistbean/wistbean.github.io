@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /tags/
+Disallow: /page/
+
+Sitemap: https://wistbean.org/sitemap.xml
+Sitemap: https://wistbean.org/baidusitemap.xml

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html">
+    
+    
+    <title>一个命令，让你的内网穿透 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="命令,内网穿透,工具">
+    <meta name="description" content="我们在开发一些web应用的时候，很多时候都是这样的：">
+<meta name="keywords" content="命令, 内网穿透, 工具">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一个命令，让你的内网穿透">
+<meta property="og:url" content="https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="我们在开发一些web应用的时候，很多时候都是这样的：">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/localhost/1.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/2.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/3.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/4.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/7.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/5.png">
+<meta property="og:image" content="https://wistbean.org/images/localhost/6.png">
+<meta property="og:updated_time" content="2026-03-26T10:26:37.308Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="一个命令，让你的内网穿透">
+<meta name="twitter:description" content="我们在开发一些web应用的时候，很多时候都是这样的：">
+<meta name="twitter:image" content="https://wistbean.org/images/localhost/1.png">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一个命令，让你的内网穿透","description":"我们在开发一些web应用的时候，很多时候都是这样的：","datePublished":"2020-12-29T10:40:34.000Z","dateModified":"2026-03-26T10:26:37.308Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html"}}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">一个命令，让你的内网穿透</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/工具/" class="rk-crumb-link">#工具</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2020-12-29T10:40:34.000Z">2020-12-29</time>
+      
+      <a href="/categories/工具/" class="rk-meta-chip">工具</a>
+      
+      <span class="rk-meta-chip">701 字 · ~2 min</span>
+    </div>
+    <h1 class="rk-post-title">一个命令，让你的内网穿透</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#假装在本地开发web"><span class="post-toc-text">假装在本地开发web</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#本地共享"><span class="post-toc-text">本地共享</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#相关阅读"><span class="post-toc-text">相关阅读</span></a></li></ol></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-fa-xian-le-yi-ge-shen-qi"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <p>我们在开发一些web应用的时候，很多时候都是这样的：</p>
+<blockquote>
+<p>在本地搭建环境–&gt;开发web应用–&gt;本地测试–&gt;远程部署到服务器上–&gt;域名配置–&gt;可以被外网访问</p>
+</blockquote>
+<p>如果你开发过微信小程序相关的，你可能会遇到这么一种情况：</p>
+<blockquote>
+<p>如果你的服务器域名没有配置好，无法调用接口。</p>
+</blockquote>
+<p>后来我发现了一个不错的网站，localhost.run，它可以直接代理你的内网，也就是说，你自己在本地开发的web应用，不用部署到云服务器，也可以被外网的其它所有人访问得到。</p>
+<blockquote>
+<p>在本地搭建环境–&gt;开发web应用–&gt;本地开启服务–&gt;localhost.run–&gt;可以被访外网问。</p>
+</blockquote>
+<p>这个不管是在测试还是预览，都挺好用的，接下来我给你简单演示一下。</p>
+<h1 id="假装在本地开发web"><a href="#假装在本地开发web" class="headerlink" title="假装在本地开发web"></a>假装在本地开发web</h1><p>比如现在我们使用 Flask 在本地简单开发了一个“帅b老仙”。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/1.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>接着在首页添加一张帅b图片。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/2.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>现在运行起来：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/3.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>我们可以在本地 <a href="http://127.0.0.1:5000/" target="_blank" rel="noopener">http://127.0.0.1:5000/</a> 进行访问：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/4.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<h1 id="本地共享"><a href="#本地共享" class="headerlink" title="本地共享"></a>本地共享</h1><p>接下来我们就可以使用 localhost 命令，让自己的网站给别人访问了：</p>
+<blockquote>
+<p>ssh -R 80:127.0.0.1:5000 ssh.localhost.run</p>
+</blockquote>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/7.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>将我们的本地服务端口映射过去，这时候可以看到我们的外网地址：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/5.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>打开浏览器，直接访问 wistbean-031c23cf.localhost.run：</p>
+<p>可以看到，本地服务可以被外网访问到了。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/localhost/6.png" alt="帅b老仙" title="">
+                </div>
+                <div class="image-caption">帅b老仙</div>
+            </figure>
+
+<p>是不是很爽？ok，以上就是小帅b今天给你带来的分享，希望对你有帮助。</p>
+<!-- internal-links:start -->
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/fan-fan-pa.html">Python爬虫之js反反爬虫实例教程</a></li>
+<li><a href="/Fenng-gongzhonghao-xiaodaoxiaoxi-yuanchuang-wenzhang.html">Fenng大，小道消息公众号原创文章合集</a></li>
+<li><a href="/FEYNMAN-LEARNING.html">到底怎样才算是学会知识了呢</a><!-- internal-links:end --></li>
+</ul>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/内网穿透/">内网穿透</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/命令/">命令</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/工具/">工具</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html&title=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html&title=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/shang-xue-bu-shi-wei-le-shang-ban.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">你上了那么多年学，居然跑去上班？</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/learn-code-from-project.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">编程中的逆向学习法</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html&title=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html&title=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E4%B8%80%E4%B8%AA%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%A9%E4%BD%A0%E7%9A%84%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Ffa-xian-le-yi-ge-shen-qi.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/fa-xian-le-yi-ge-shen-qi.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAAAAACs8KCBAAACHklEQVR42u3aS24EIQxF0dr/pisL6BS6z4YBcBm1+lP4EMnBmOfB4wXj95v8melvi0OGDBnbMuYGx4MeY3hsMmTIuIfxNfH49fhXHTCPTYYMGTK+vkMSJU+16ZLJkCFDBk+4X8HxMpV/KkOGDBmkiO1vGcdhjdnTanEZMmRsyOgUlqtfL+lvyJAhYyvGGw5S0KZbw7QZ8M9cMmTIOJrBE1zwuDC4WsKVIUPGzYxZDYAxMr3SQd6RIUPGnQxyNEbAtSKWb0llyJBxD2NuEiRPGAcdX0GTIUPGoQweNEmp/KiufzD3+XeQIUPGoYx0c8bZaUrly/SkmV6GDBnbMtLrWZ2mI/9teplMhgwZZzP4NGkC7STluDCWIUPGZQx+0YG8U2stxMsnQ4aMoxk8RH5kz0tNvoiocJUhQ8bRjPQiV+0gjLcKOCboxMqQIWNbRq107BzSpVtA9O9BhgwZRzP4o2stT9I24IUx2ibKkCHjAkY//fWPzNILGTJkyLiBkW7p+gf6S8AyZMi4jFHM2Y2z+gltCRkyZFzDqG0BSeLubDrRosiQIeNQxhuOWnC1kjWYV4YMGUcz+OCFbq3lkDZQ02QtQ4aM3RmdJLuuDcCvmsmQIeMeRuf6RRrKkvQtQ4YMGeHV1TSx8gV6+AQyZMiQgQ/u06KUXwublnBlyJCxCYNMP37c3EI3TscyZMg4mjH3cJ/D+FaSPFOGDBmHMv4AUj2TYTVmG3EAAAAASUVORK5CYII=" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

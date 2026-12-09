@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/java-ssm-4-2.html">
+    
+    
+    <title>「4-2」 使用 Nginx 访问 FastDSF 文件服务器 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="教程,Java,Intellij IDEA,Java视频教程,项目实战,分布式,SSM,码农商城,EasyUI,商品分类管理,FastDFS,SecureCRT,Nginx">
+    <meta name="description" content="SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器   Nginx可以做什么呢？Nginx可以做HTTP服务器可以利用它来做一些静态资源的访问服务器，例如我们系统用到的图片，可以用Nginx服务器来专门访问我们的图片系统。 例如，有一个电商的网站，当有商品在系统中上架时，可以将上架的商品图片存放到我们的图片服务器，当我们需要这个商品的详情的时候，就可以通过Nginx去访问">
+<meta name="keywords" content="Java, Java视频教程, 项目实战, 分布式, 教程, SSM, EasyUI, 商品分类管理, Intellij IDEA, FastDFS, SecureCRT, Nginx, 码农商城">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「4-2」 使用 Nginx 访问 FastDSF 文件服务器">
+<meta property="og:url" content="https://wistbean.org/java-ssm-4-2.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器   Nginx可以做什么呢？Nginx可以做HTTP服务器可以利用它来做一些静态资源的访问服务器，例如我们系统用到的图片，可以用Nginx服务器来专门访问我们的图片系统。 例如，有一个电商的网站，当有商品在系统中上架时，可以将上架的商品图片存放到我们的图片服务器，当我们需要这个商品的详情的时候，就可以通过Nginx去访问">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:updated_time" content="2026-03-26T10:26:37.359Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="「4-2」 使用 Nginx 访问 FastDSF 文件服务器">
+<meta name="twitter:description" content="SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器   Nginx可以做什么呢？Nginx可以做HTTP服务器可以利用它来做一些静态资源的访问服务器，例如我们系统用到的图片，可以用Nginx服务器来专门访问我们的图片系统。 例如，有一个电商的网站，当有商品在系统中上架时，可以将上架的商品图片存放到我们的图片服务器，当我们需要这个商品的详情的时候，就可以通过Nginx去访问">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"「4-2」 使用 Nginx 访问 FastDSF 文件服务器","description":"SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器 Nginx可以做什么呢？Nginx可以做HTTP服务器可以利用它来做一些静态资源的访问服务器，例如我们系统用到的图片，可以用Nginx服务器来专门访问我们的图片系统。 例如，有一个电商的网站，当有商品在系统中上架时，可以将上架的商品图片存放到","datePublished":"2018-11-02T13:17:53.000Z","dateModified":"2026-03-26T10:26:37.359Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/java-ssm-4-2.html"}}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">「4-2」 使用 Nginx 访问 FastDSF 文件服务器</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/Java/" class="rk-crumb-link">#Java</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2018-11-02T13:17:53.000Z">2018-11-02</time>
+      
+      <a href="/categories/Java/" class="rk-meta-chip">Java</a>
+      
+      <span class="rk-meta-chip">3229 字 · ~8 min</span>
+    </div>
+    <h1 class="rk-post-title">「4-2」 使用 Nginx 访问 FastDSF 文件服务器</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程第4-2节：使用-Nginx-访问-FastDSF-文件服务器"><span class="post-toc-text">SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Nginx可以做什么呢？"><span class="post-toc-text">Nginx可以做什么呢？</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Nginx可以做HTTP服务器"><span class="post-toc-text">Nginx可以做HTTP服务器</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Nginx可以做虚拟主机"><span class="post-toc-text">Nginx可以做虚拟主机</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Nginx可以进行负载均衡的反向代理"><span class="post-toc-text">Nginx可以进行负载均衡的反向代理</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Nginx在Linux上安装"><span class="post-toc-text">Nginx在Linux上安装</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#首先需要安装Nginx的依赖环境："><span class="post-toc-text">首先需要安装Nginx的依赖环境：</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#下载Nginx"><span class="post-toc-text">下载Nginx</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#解压Nginx"><span class="post-toc-text">解压Nginx</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#参数配置"><span class="post-toc-text">参数配置</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#编译安装"><span class="post-toc-text">编译安装</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#启动"><span class="post-toc-text">启动</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#关闭"><span class="post-toc-text">关闭</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#重新加载配置文件"><span class="post-toc-text">重新加载配置文件</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#相关"><span class="post-toc-text">相关</span></a></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#SSM视频教程目录"><span class="post-toc-text">SSM视频教程目录</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#相关阅读"><span class="post-toc-text">相关阅读</span></a></li></ol></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-java-ssm-4-2"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <h1 id="SSM视频教程第4-2节：使用-Nginx-访问-FastDSF-文件服务器"><a href="#SSM视频教程第4-2节：使用-Nginx-访问-FastDSF-文件服务器" class="headerlink" title="SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器"></a>SSM视频教程第4-2节：使用 Nginx 访问 FastDSF 文件服务器</h1><iframe src="//player.bilibili.com/player.html?aid=35159487&cid=61603656&page=1" width="100%" height="436" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+
+<h1 id="Nginx可以做什么呢？"><a href="#Nginx可以做什么呢？" class="headerlink" title="Nginx可以做什么呢？"></a>Nginx可以做什么呢？</h1><h2 id="Nginx可以做HTTP服务器"><a href="#Nginx可以做HTTP服务器" class="headerlink" title="Nginx可以做HTTP服务器"></a>Nginx可以做HTTP服务器</h2><p>可以利用它来做一些静态资源的访问服务器，例如我们系统用到的图片，可以用Nginx服务器来专门访问我们的图片系统。</p>
+<p>例如，有一个电商的网站，当有商品在系统中上架时，可以将上架的商品图片存放到我们的图片服务器，当我们需要这个商品的详情的时候，就可以通过Nginx去访问相应的图片。nginx比apache占用的cpu资源少，在高并发的情况下能保持低资源低消耗高性能。</p>
+<h2 id="Nginx可以做虚拟主机"><a href="#Nginx可以做虚拟主机" class="headerlink" title="Nginx可以做虚拟主机"></a>Nginx可以做虚拟主机</h2><p>可以在同一台服务器上运行多个网站，而且呢，这些不同网站是不会互相干扰的，在区分不同的网站我们可以通过不同的<code>IP</code>，不同的<code>端口</code>和不同的<code>域名</code>三种方式区分，但是一般使用的最多的就是使用域名来区分。例如通过<a href="http://www.a.com/" target="_blank" rel="noopener">www.a.com</a> 来访问a网站，通过<a href="http://www.b.com/" target="_blank" rel="noopener">www.b.com</a> 来访问b网站，并且a.com和b.com是基于同一个ip地址的。</p>
+<p>虚拟主机的配置可以在nginx的conf文件中进行配置，在配置文件中每个server节点就代表一个虚拟主机。例如我想要配置<a href="http://www.a.com/" target="_blank" rel="noopener">www.a.com</a> 来访问a网站，通过 <a href="http://www.b.com/" target="_blank" rel="noopener">www.b.com</a> 来访问b网站就可以这样子：</p>
+<pre><code> server {
+        listen       80;
+        server_name  www.a.com;
+
+        #charset koi8-r;
+
+        #access_log  logs/host.access.log  main;
+
+        location / {
+            root   a/html; //指向a.com的网站
+            index  index.html index.htm;
+        }
+
+        error_page   500 502 503 504  /50x.html;
+        location = /50x.html {
+            root   html;
+        }
+
+    }
+
+
+
+ server {
+            listen       80;
+            server_name  www.b.com;
+
+            #charset koi8-r;
+
+            #access_log  logs/host.access.log  main;
+
+            location / {
+                root   b/html; //指向b.com的网站
+                index  index.html index.htm;
+            }
+
+            error_page   500 502 503 504  /50x.html;
+            location = /50x.html {
+                root   html;
+            }
+
+        }
+</code></pre>
+<p>配置好文件我们保存然后将Nginx reload一下之后，我们这时候访问 <a href="http://www.a.com/" target="_blank" rel="noopener">www.a.com</a> 时Nginx就会去请求a网站给我们，同样访问 <a href="http://www.b.com/" target="_blank" rel="noopener">www.b.com</a> 就会去请求b的网站，他们之间互不影响，且又绑定在同一个ip上。这种对于一些多个小的网站，绑定在同一个ip上是很好的实现方式。</p>
+<h2 id="Nginx可以进行负载均衡的反向代理"><a href="#Nginx可以进行负载均衡的反向代理" class="headerlink" title="Nginx可以进行负载均衡的反向代理"></a>Nginx可以进行负载均衡的反向代理</h2><p>反向代理就是当你的网站因为并发量太大，部署在了多个服务器上，那么当用户去访问你的网站的时候，不知道去访问哪个服务器，这时候Nginx就是来帮忙进行反向代理请求的，也就是用户访问Nginx，然后Nginx帮用户去请求某一个Nginx认为该访问的服务器。</p>
+<p>负载均衡反向代理的使用也是通过Nginx的文件进行配置的：</p>
+<p>在conf中通过upstream来配置要代理的服务器：</p>
+<pre><code>    upstream tomcatserver1{
+        server 192.168.88.61;
+        server 192.168.88.62;
+    }
+</code></pre>
+<p>其中还可以定义这些服务器的负载权重，是否参与负载等，可以在ip地址后面添加定义：</p>
+<blockquote>
+<p>down 表示单前的server暂时不参与负载</p>
+</blockquote>
+<blockquote>
+<p>weight 默认为1,weight越大，负载的权重就越大</p>
+</blockquote>
+<blockquote>
+<p>backup 其它所有的非backup机器down或者忙的时候，就会请求backup机器。所以这台机器压力会是最轻的。</p>
+</blockquote>
+<blockquote>
+<p>max_fails 允许请求失败的次数默认为1.当超过最大次时，返回proxy_next_upstream 模块定义的错误</p>
+</blockquote>
+<blockquote>
+<p>fail_timeout: max_fails次失败后，暂停的时间。</p>
+</blockquote>
+<p>比如 server 192.168.88.61 weight&#x3D;2; 就代表192.168.88.61这个服务器会被访问的权重更多。</p>
+<p>在server中配置域名和端口号，然后用proxy_pass去访问我们刚刚定义的upstream：</p>
+<pre><code>    server {
+    listen       80;
+    server_name  wistbean.server1.com;
+
+
+    location / {
+       proxy_pass http://tomcatserver1;
+        index  index.html index.htm;
+    }
+
+    error_page   500 502 503 504  /50x.html;
+    location = /50x.html {
+        root   html;
+    }
+
+}
+</code></pre>
+<h1 id="Nginx在Linux上安装"><a href="#Nginx在Linux上安装" class="headerlink" title="Nginx在Linux上安装"></a>Nginx在Linux上安装</h1><h2 id="首先需要安装Nginx的依赖环境："><a href="#首先需要安装Nginx的依赖环境：" class="headerlink" title="首先需要安装Nginx的依赖环境："></a>首先需要安装Nginx的依赖环境：</h2><p>yum install -y openssl openssl-devel</p>
+<blockquote>
+<p>OpenSSL 是一个强大的安全套接字层密码库，囊括主要的密码算法、常用的密钥和证书封装管理功能及SSL协议，并提供丰富的应用程序供测试或其它目的使用。<br>nginx不仅支持http协议，还支持https（即在ssl协议上传输http），所以需要在linux安装openssl库。</p>
+</blockquote>
+<p>yum install -y zlib zlib-devel</p>
+<blockquote>
+<p>多种压缩和解压缩的方式，nginx使用zlib对http包的内容进行gzip</p>
+</blockquote>
+<p>yum install -y pcre pcre-devel</p>
+<blockquote>
+<p>nginx的http模块使用pcre来解析正则表达式</p>
+</blockquote>
+<p>yum install gcc-c++</p>
+<blockquote>
+<p>安装nginx需要先将官网下载的源码进行编译，编译依赖gcc环境</p>
+</blockquote>
+<h2 id="下载Nginx"><a href="#下载Nginx" class="headerlink" title="下载Nginx"></a>下载Nginx</h2><p><a href="http://nginx.org/en/download.html" target="_blank" rel="noopener">http://nginx.org/en/download.html</a> ，例如下载1.8.1版本可以</p>
+<pre><code>wget http://nginx.org/download/nginx-1.8.1.tar.gz
+</code></pre>
+<h2 id="解压Nginx"><a href="#解压Nginx" class="headerlink" title="解压Nginx"></a>解压Nginx</h2><pre><code>tar -zxvf nginx-1.8.1.tar.gz
+</code></pre>
+<h2 id="参数配置"><a href="#参数配置" class="headerlink" title="参数配置"></a>参数配置</h2><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cd nginx-1.8.1</span><br></pre></td></tr></table></figure>
+
+<pre><code>    ./configure \
+    --prefix=/usr/local/nginx \
+    --pid-path=/var/run/nginx/nginx.pid \
+    --lock-path=/var/lock/nginx.lock \
+    --error-log-path=/var/log/nginx/error.log \
+    --http-log-path=/var/log/nginx/access.log \
+    --with-http_gzip_static_module \
+    --http-client-body-temp-path=/var/temp/nginx/client \
+    --http-proxy-temp-path=/var/temp/nginx/proxy \
+    --http-fastcgi-temp-path=/var/temp/nginx/fastcgi \
+    --http-uwsgi-temp-path=/var/temp/nginx/uwsgi \
+    --http-scgi-temp-path=/var/temp/nginx/scgi \
+    --add-module=/usr/local/src/fastdfs-nginx-module/src/  \
+    --with-http_ssl_module
+</code></pre>
+<p>将以上复制到Linux执行一遍。然后需要到**&#x2F;var&#x2F;temp&#x2F;**中创建nginx目录。</p>
+<pre><code>mkdir nginx
+</code></pre>
+<h2 id="编译安装"><a href="#编译安装" class="headerlink" title="编译安装"></a>编译安装</h2><pre><code>make
+make install
+</code></pre>
+<h2 id="启动"><a href="#启动" class="headerlink" title="启动"></a>启动</h2><p>进入nginx的sbin目录：</p>
+<pre><code>cd /usr/local/nginx/sbin
+./nginx
+</code></pre>
+<p>开始启动了…</p>
+<h2 id="关闭"><a href="#关闭" class="headerlink" title="关闭"></a>关闭</h2><pre><code>./nginx -s stop
+</code></pre>
+<h2 id="重新加载配置文件"><a href="#重新加载配置文件" class="headerlink" title="重新加载配置文件"></a>重新加载配置文件</h2><pre><code>./nginx -s reload
+</code></pre>
+<h1 id="相关"><a href="#相关" class="headerlink" title="相关"></a>相关</h1><p><a href="https://wistbean.org/java-ssm-4-1.html">Java文件服务器 FastDFS 的搭建教程</a></p>
+<h1 id="SSM视频教程目录"><a href="#SSM视频教程目录" class="headerlink" title="SSM视频教程目录"></a>SSM视频教程目录</h1><ul>
+<li><a href="https://wistbean.org/java-ssm-video.html#SSM%E8%A7%86%E9%A2%91%E6%95%99%E7%A8%8B%E7%9B%AE%E5%BD%95">SSM视频教程目录</a></li>
+</ul>
+<!-- internal-links:start -->
+<h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul>
+<li><a href="/java-ssm-4-3.html">「4-3」SpringMVC整合FastDFS实现文件上传下载</a></li>
+<li><a href="/java-ssm-4-4.html">「4-4」SpringMVC整合富文本编辑器百度UEditor的使用</a></li>
+<li><a href="/java-ssm-5-1.html">「5-1」Java模板引擎FreeMarker整合SSM</a><!-- internal-links:end --></li>
+</ul>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/java-ssm-4-2.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/EasyUI/">EasyUI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/FastDFS/">FastDFS</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Intellij-IDEA/">Intellij IDEA</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java/">Java</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Java视频教程/">Java视频教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Nginx/">Nginx</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SSM/">SSM</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SecureCRT/">SecureCRT</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/分布式/">分布式</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/商品分类管理/">商品分类管理</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/教程/">教程</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/码农商城/">码农商城</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/项目实战/">项目实战</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html&title=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html&title=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-4-2.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/spider-qiniu.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">七牛云要回收了我的测试域名，只能把我的博客图片爬下来了</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/slash.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">当一个斜杆青年怎么样</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html&title=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html&title=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E3%80%8C4-2%E3%80%8D%20%E4%BD%BF%E7%94%A8%20Nginx%20%E8%AE%BF%E9%97%AE%20FastDSF%20%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fjava-ssm-4-2.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/java-ssm-4-2.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAAAAACKZ2kyAAABxklEQVR42u3aS46EMAwFQO5/aWY7G+DZJhk0qqxQC0jRC8ufHEe8zl+reufVU8nbmgsXF3fMPW/X1T3J9vl7EgMuLu5+7v32V5QkzN3jysEOFxf3k9x7+n1mgouL+1+5ebJyH+ZwcXG/z02Kn+SpXvBaUqvh4uIOuHmXct31kv4uLi5ui3sWVx6Aqu2SaHdcXNwt3GpTI0908o8s74uLi7uF2ys/qm2RvMEaFT+4uLjLuHkTZPJ73l55SJtwcXG3cPP0pReGqglNNGjBxcXdws1fmn9YtVjKwxwuLu5qbt7OSIapb41IC8UPLi7uYm4vYPXKmBcCGS4u7mJu9ZhU3iTtBcfLz8DFxd3IraYm1QQoL5BeKH5wcXHH3Gop0kt3qlsmQx1cXNzV3Op4dTImSQYzD+/HxcXdzn3r8EQ1FBbaJbi4uNu5yQP5dS+3ergTFxd3MfcsrupwtNo2Pd7aABcXd8CdH4mYBK+86Br1cnBxcVvc3sGIPBjlxU/0j+Li4m7k9pqkkyFrtRjDxcX9MjcfkORjknLFhouL+2FuPjSdND5eC2S4uLhFbq+5OSmQkjCHi4v7V9z5nDYvhHoHuXBxcTdyfwDtTin4B8VM2wAAAABJRU5ErkJggg==" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>

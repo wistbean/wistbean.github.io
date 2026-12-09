@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/wechat-20260527-01.html">
+    
+    
+    <title>让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="AI,编程思考,技术随笔">
+    <meta name="description" content="前两天刷推看到个帖子说「最好的电脑清理工具是 Claude 或者 Codex」。当时我还挺认同，结果一路顺手点 Allow 之后，才发现它把我盘里一堆核心文件直接干没了……">
+<meta name="keywords" content="Claude, Codex, AI Agent, 电脑清理, 权限边界, 上下文污染">
+<meta property="og:type" content="article">
+<meta property="og:title" content="让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘">
+<meta property="og:url" content="https://wistbean.org/wechat-20260527-01.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="前两天刷推看到个帖子说「最好的电脑清理工具是 Claude 或者 Codex」。当时我还挺认同，结果一路顺手点 Allow 之后，才发现它把我盘里一堆核心文件直接干没了……">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20260527-01-01.png">
+<meta property="og:updated_time" content="2026-12-06T06:21:54.734Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘">
+<meta name="twitter:description" content="前两天刷推看到个帖子说「最好的电脑清理工具是 Claude 或者 Codex」。当时我还挺认同，结果一路顺手点 Allow 之后，才发现它把我盘里一堆核心文件直接干没了……">
+<meta name="twitter:image" content="https://wistbean.org/images/wechat/wechat-20260527-01-01.png">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘","description":"前两天刷推看到个帖子说「最好的电脑清理工具是 Claude 或者 Codex」。当时我还挺认同，结果一路顺手点 Allow 之后，才发现它把我盘里一堆核心文件直接干没了……","datePublished":"2026-05-27T10:04:59.000Z","dateModified":"2026-12-06T06:21:54.734Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/wechat-20260527-01.html"},"image":"https://wistbean.org/images/wechat/wechat-20260527-01-01.png"}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/AI与编程/" class="rk-crumb-link">#AI与编程</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2026-05-27T10:04:59.000Z">2026-05-27</time>
+      
+      <a href="/categories/AI与编程/" class="rk-meta-chip">AI与编程</a>
+      
+      <span class="rk-meta-chip">902 字 · ~2 min</span>
+    </div>
+    <h1 class="rk-post-title">让 AI Agent 帮你清理电脑？一路狂点 Allow 的踩坑复盘</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#一路点-Allow，人就懒得动脑子了"><span class="post-toc-text">一路点 Allow，人就懒得动脑子了</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#别下“清理垃圾”这种糊涂指令"><span class="post-toc-text">别下“清理垃圾”这种糊涂指令</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#真要让它删，先看清单再动手"><span class="post-toc-text">真要让它删，先看清单再动手</span></a></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-wechat-20260527-01"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <p>我前两天刷推时看到一帖子，大意是说「最好的电脑清理工具是 Claude 或者 Codex」。</p>
+<p>当时我心里其实是认同的，因为我最近一直高频用 Agent 做开发和整理工作，体验确实顺，很多以前要手动折腾半小时的事，现在几分钟就跑完了。所以我也顺理成章把「清理垃圾文件」归到了同一类活儿里，觉得这事交给 AI 没毛病啊。</p>
+<p>然后我把清理需求发过去，它给我列了一连串操作。前几步我还盯着看，后面看每一步都挺正常，我手就越来越快，基本变成看一眼就 <code>Allow</code>，一路绿灯放行——直到某一刻发现文件树开始大片变空，才反应过来它删掉的根本不是什么临时缓存，而是我整个盘里一大批核心文件！！！</p>
+<p>那一瞬间我脑子里只有一句脏话（自行脑补）。</p>
+<p>接着，就是我花了大把时间去恢复、重装…</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20260527-01-01.png" alt="" title="">
+                </div>
+                <div class="image-caption"></div>
+            </figure>
+
+<h2 id="一路点-Allow，人就懒得动脑子了"><a href="#一路点-Allow，人就懒得动脑子了" class="headerlink" title="一路点 Allow，人就懒得动脑子了"></a>一路点 Allow，人就懒得动脑子了</h2><p>这次踩坑，最吓人的倒不是 AI 会犯错，而是我点着点着，自己把判断权顺手交出去了。</p>
+<p>权限确实是我自己点的，但点到后面，我已经不是在一条条看它要干嘛，纯属肌肉记忆无脑放行了。动作看着都在点确认，其实前几下是真在把关，后面纯属放任它乱删。</p>
+<p>AI 连着几步都干得挺对，人就会顺理成章地放松警惕。加上连着点确认的时候，脑子会自动偷懒省电，前几次没出事，后面就只管点 <code>Allow</code>，压根没过脑子。</p>
+<p>Agent 工具用多了之后，真正危险的往往不是某一条命令写错，而是你给它的权限边界压根没划死。边界糊涂，它每一步看着都挺合理，最后攒到一块就是一场事故。</p>
+<h2 id="别下“清理垃圾”这种糊涂指令"><a href="#别下“清理垃圾”这种糊涂指令" class="headerlink" title="别下“清理垃圾”这种糊涂指令"></a>别下“清理垃圾”这种糊涂指令</h2><p>还有个我以前没太当回事的问题，就是所谓的「上下文污染」。</p>
+<p>Agent 干活会顺着你给的目标一路往下推。如果你一开始需求写得含糊，比如「清理无用的垃圾文件」这种听着正常、其实没个准谱的话，模型后面就只能靠猜来判断什么叫无用；再加上你一路点 <code>Allow</code> 不拦着，你俩就在一片模糊里越跑越偏。等结果炸了回头看，才发现第一步指令下得也太随意了。</p>
+<h2 id="真要让它删，先看清单再动手"><a href="#真要让它删，先看清单再动手" class="headerlink" title="真要让它删，先看清单再动手"></a>真要让它删，先看清单再动手</h2><p>真想省心的话，还是尽量别让 AI 替你干这种全盘清理的活儿。</p>
+<p>实在要用，至少把系统盘根目录和项目核心目录锁死别碰；删除任务必须先 <code>dry-run</code> 出清单，清单里每条路径的来源和用途都得看得明白，拿不准的一律先停掉再说。</p>
+<p>这种手滑坑，你们踩过没？</p>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/wechat-20260527-01.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/技术随笔/">技术随笔</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/编程思考/">编程思考</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html&title=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html&title=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20260527-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between">
+  
+    <div class="waves-block waves-effect prev">
+      <a href="/wechat-20260528-01.html" id="post-prev" class="post-nav-link">
+        <div class="tips"><i class="icon icon-angle-left icon-lg icon-pr"></i> Prev</div>
+        <h4 class="title">我用 AI 给自己搭了套个人操作系统：MySystem</h4>
+      </a>
+    </div>
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/wechat-20260524-01.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">因为AI，我把吃灰的麦克风又用了起来</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html&title=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html&title=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E8%AE%A9%20AI%20Agent%20%E5%B8%AE%E4%BD%A0%E6%B8%85%E7%90%86%E7%94%B5%E8%84%91%EF%BC%9F%E4%B8%80%E8%B7%AF%E7%8B%82%E7%82%B9%20Allow%20%E7%9A%84%E8%B8%A9%E5%9D%91%E5%A4%8D%E7%9B%98%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20260527-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20260527-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAAAAACs8KCBAAACNElEQVR42u3aQW7DMAwF0dz/0u42QGp7PukEEDVaBYFq+WXBUiRfL7yOt/X+zednsv96z+fOx5YMGTKWZRyX63oPeXL6Q5Bz/zldhgwZGzDIS/CXI9SzPddh+vR7GTJkyAAvev0cQpIhQ4aMpxjk/sivqen1WIYMGTszyCWWpHS1sPvTu7gMGTIWZPCq++8/f6W/IUOGjKUYR7j4E9JweTSWDBkyZjN4gOODETUwecJNoilDhoyhDB4KeVgkjcza9ThODWXIkDGC0Unynhqe4GcRsAwZMuYxOoNZfV4t9ZQhQ8ZujM7YRFqfr41fkMKcDBkyZjM6QbAWHNMTg7u4DBkyhjJqww2dliQp4fE3jPsbMmTIWJBB/oyEvzQdTC+lN8+UIUPGBgx+TNoA6LQqg0KbDBkyNmB0UjpeaONhNL6fypAhYwNG7erIxyaeTR+DTqwMGTIGMXgbgIfItGCXVvhPU0MZMmSMY9QO6A9hpElqetGVIUPGPEanTEZaCP0EEQV6GTJkbMBIE7J0YII8gRT+bgKuDBkyRjM6AZcU5kiQ5YngTSNThgwZQxm1tI+XwFJAXGiTIUPGUMYRrnRog/PSn1WGDBn7MPpNx3SoKw3cQWooQ4aM0YzOUEU6CtYfxSgmiDJkyBjB6LQBeOux/x/g9EQZMmTIaF8m00vpjwKuDBkyRjNq4xG1JgHaKUOGjA0YfCQiLfenO79ebpMhQ8aCjNakRqlgx4fJHm5qypAhYz3GH/6/+ggssqUhAAAAAElFTkSuQmCC" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>
