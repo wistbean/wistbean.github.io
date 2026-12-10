@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://wistbean.org/"/>
-  <updated>2026-12-06T06:21:01.989Z</updated>
+  <updated>2026-12-10T08:19:51.695Z</updated>
   <id>https://wistbean.org/</id>
   
   <author>
@@ -15,6 +15,34 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物</title>
+    <link href="https://wistbean.org/wechat-20261210-01.html"/>
+    <id>https://wistbean.org/wechat-20261210-01.html</id>
+    <published>2026-12-10T08:08:00.000Z</published>
+    <updated>2026-12-10T08:19:51.695Z</updated>
+    
+    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>ChatGPT 刚开放 API 那会儿，帅彬写过一个叫<a href="/chatgpt-chrome-extension.html">「搞懂一切」的 Chrome 划词插件。</a></p><p>当时还是我自己提供的 API，结果多人同时一用就卡，而且我的额度一下就给干没了…然后就搁置了。</p><h2 id="1-支持自定义-Key-与本地模型"><a href="#1-支持自定义-Key-与本地模型" class="headerlink" title="1. 支持自定义 Key 与本地模型"></a>1. 支持自定义 Key 与本地模型</h2><p>现在大伙都有自己的 AI 了，这次最省心的一点，就是<strong>大家可以直接配置自己的 API Key</strong>，不用挤在一起抢额度，想用什么模型自己说了算。</p><p>插件兼容任意 OpenAI 格式接口，内置了 OpenAI、DeepSeek、，以及本地免费的 Ollama 和 Magpie 等快捷预设，填好地址点一下刷新自动拉取模型列表，还能自定义系统提示词。</p><p>所有 Key 和配置都只存在你自己的浏览器本地，直连模型接口，点开右上角「搞」字图标就能进入清爽的设置页：</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/01.gif" alt="插件设置页与模型配置" title="">                </div>                <div class="image-caption">插件设置页与模型配置</div>            </figure><h2 id="2-原地划词悬浮卡片"><a href="#2-原地划词悬浮卡片" class="headerlink" title="2. 原地划词悬浮卡片"></a>2. 原地划词悬浮卡片</h2><p>先看最核心的划词体验，现在鼠标一划，网页原地直接弹出悬浮卡片，字一个字流式往外蹦，能拖动也能一键复制：</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/02.gif" alt="划词流式悬浮卡片效果" title="">                </div>                <div class="image-caption">划词流式悬浮卡片效果</div>            </figure><p>支持干净的 Markdown 排版，不管是英文技术文档、古文名句还是代码片段，任何你不懂的，只要划一下就能给你讲明白：</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/03.png" alt="英文技术文档与代码划词解释" title="">                </div>                <div class="image-caption">英文技术文档与代码划词解释</div>            </figure><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/04.png" alt="干净的 Markdown 排版卡片" title="">                </div>                <div class="image-caption">干净的 Markdown 排版卡片</div>            </figure><h2 id="3-赛博伴读像素宠物"><a href="#3-赛博伴读像素宠物" class="headerlink" title="3. 赛博伴读像素宠物"></a>3. 赛博伴读像素宠物</h2><p>细心的你可能注意到了，卡片顶上还探着一只像素小宠物，这也是这次最有意思的「赛博伴读」玩法，黑猫墨丸、柴犬团子、小兔雪球、企鹅波波 4 只任选领养，还能自己起名。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/05.png" alt="4 只赛博伴读像素宠物" title="">                </div>                <div class="image-caption">4 只赛博伴读像素宠物</div>            </figure><p>为了不打扰看文章，<strong>平时阅读时它 1 个像素都不露，只有划词那一下才从卡片顶上探头陪你，平时就安静住在右上角图标里</strong>。</p><p>每划 1,000 个词才会成长一次，一路从幼年期、成长期、成年期陪你养成资深伙伴，还支持标准、毒舌、书童三种解释口吻。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/06.png" alt="宠物成长阶段与解释口吻设置" title="">                </div>                <div class="image-caption">宠物成长阶段与解释口吻设置</div>            </figure><p>纯工具党也可以一键关掉：</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/07.png" alt="一键关闭赛博伴读宠物开关" title="">                </div>                <div class="image-caption">一键关闭赛博伴读宠物开关</div>            </figure><h2 id="4-安装与使用"><a href="#4-安装与使用" class="headerlink" title="4. 安装与使用"></a>4. 安装与使用</h2><p>想用的朋友，直接去 Chrome 应用商店搜「搞懂一切」安装就行，如果不会搜的，可以在本公众号里私信「牛逼插件」获取最新本地版安装。</p><p>装好点右上角图标选个预设填上自己的 Key（本地 Ollama 或 Magpie 留空就行），领养一只顺眼的小宠物就能直接开划。</p><figure class="image-bubble">                <div class="img-lightbox">                    <div class="overlay"></div>                    <img src="/images/wechat/wechat-20261210-01/08.png" alt="安装与快速开划使用指南" title="">                </div>                <div class="image-caption">安装与快速开划使用指南</div>            </figure><p>后面帅彬还在琢磨配个极简手机端，电脑上划过的词都喂进宠物肚子里，坐地铁时点开就能翻出来复习，你觉得咋样？评论区聊聊。</p><p>OK，那么以上就是帅彬今天给你带来的分享，希望对你有帮助，那么我们下回见，peace！</p>]]></content>
+    
+    <summary type="html">
+    
+      把当年基于 ChatGPT API 手搓的 Chrome 划词插件「搞懂一切」重新用 AI 重构了一遍：支持自定义 API Key 与本地 Ollama/Magpie、悬浮卡片流式输出与 Markdown 排版，还加了 4 只可养成的赛博伴读像素宠物。
+    
+    </summary>
+    
+      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
+    
+    
+      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
+    
+      <category term="项目实战" scheme="https://wistbean.org/tags/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/"/>
+    
+      <category term="独立开发" scheme="https://wistbean.org/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="Chrome插件" scheme="https://wistbean.org/tags/Chrome%E6%8F%92%E4%BB%B6/"/>
+    
+  </entry>
   
   <entry>
     <title>我花了几千块，用 AI 打造了一个丝滑的健身小程序</title>
@@ -507,32 +535,6 @@
       <category term="成长思考" scheme="https://wistbean.org/tags/%E6%88%90%E9%95%BF%E6%80%9D%E8%80%83/"/>
     
       <category term="随笔" scheme="https://wistbean.org/tags/%E9%9A%8F%E7%AC%94/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>一人公司，说白了就是一个人干所有活呗？</title>
-    <link href="https://wistbean.org/wechat-20260607-01.html"/>
-    <id>https://wistbean.org/wechat-20260607-01.html</id>
-    <published>2026-06-06T16:12:51.000Z</published>
-    <updated>2026-12-06T06:11:39.114Z</updated>
-    
-    <content type="html"><![CDATA[<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\assets\css\APlayer.min.css"><script src="\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script><p>：一人公司，说白了就是一个人干所有活呗？</p><p>：有 AI 有 Agent 帮忙干活！</p><p>：哦，那请问你的商业模式是？</p><p>：卖一人公司的课程呀！</p>]]></content>
-    
-    <summary type="html">
-    
-      ：一人公司，说白了就是一个人干所有活呗？ ：有 AI 有 Agent 帮忙干活！ ：哦，那请问你的商业模式是？ ：卖一人公司的课程呀！
-    
-    </summary>
-    
-      <category term="AI与编程" scheme="https://wistbean.org/categories/AI%E4%B8%8E%E7%BC%96%E7%A8%8B/"/>
-    
-    
-      <category term="AI" scheme="https://wistbean.org/tags/AI/"/>
-    
-      <category term="编程思考" scheme="https://wistbean.org/tags/%E7%BC%96%E7%A8%8B%E6%80%9D%E8%80%83/"/>
-    
-      <category term="职场观察" scheme="https://wistbean.org/tags/%E8%81%8C%E5%9C%BA%E8%A7%82%E5%AF%9F/"/>
     
   </entry>
   

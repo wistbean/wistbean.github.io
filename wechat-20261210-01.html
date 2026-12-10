@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="generator" content="Hexo 3.9.0">
+    
+
+    
+
+    
+
+
+
+    <meta charset="utf-8">
+    
+    <meta name="google-site-verification" content="bcJVGqEGcBIay29szBsswzqYxY3qUzWuvu1hfad3-08">
+    
+    
+    
+    <link rel="canonical" href="https://wistbean.org/wechat-20261210-01.html">
+    
+    
+    <title>我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物 | wistbean | 答应自己的事情，就要做到！</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    
+    <meta name="theme-color" content="#141414">
+    
+    
+    <meta name="keywords" content="AI,项目实战,独立开发,Chrome插件">
+    <meta name="description" content="把当年基于 ChatGPT API 手搓的 Chrome 划词插件「搞懂一切」重新用 AI 重构了一遍：支持自定义 API Key 与本地 Ollama/Magpie、悬浮卡片流式输出与 Markdown 排版，还加了 4 只可养成的赛博伴读像素宠物。">
+<meta name="keywords" content="Chrome插件, 搞懂一切, AI, 划词翻译, 赛博宠物, Ollama, DeepSeek, 独立开发">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物">
+<meta property="og:url" content="https://wistbean.org/wechat-20261210-01.html">
+<meta property="og:site_name" content="wistbean">
+<meta property="og:description" content="把当年基于 ChatGPT API 手搓的 Chrome 划词插件「搞懂一切」重新用 AI 重构了一遍：支持自定义 API Key 与本地 Ollama/Magpie、悬浮卡片流式输出与 Markdown 排版，还加了 4 只可养成的赛博伴读像素宠物。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/01.gif">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/02.gif">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/03.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/04.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/05.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/06.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/07.png">
+<meta property="og:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/08.png">
+<meta property="og:updated_time" content="2026-12-10T08:19:51.695Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物">
+<meta name="twitter:description" content="把当年基于 ChatGPT API 手搓的 Chrome 划词插件「搞懂一切」重新用 AI 重构了一遍：支持自定义 API Key 与本地 Ollama/Magpie、悬浮卡片流式输出与 Markdown 排版，还加了 4 只可养成的赛博伴读像素宠物。">
+<meta name="twitter:image" content="https://wistbean.org/images/wechat/wechat-20261210-01/01.gif">
+    
+        <link rel="alternate" type="application/atom+xml" title="wistbean" href="/atom.xml">
+    
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    <link rel="stylesheet" href="/css/geek-theme.css">
+    <script>try{var t=localStorage.getItem('wb_rk_theme');if(t==='mint'||t==='cyan'||t==='yellow'||t==='pink'){document.documentElement.setAttribute('data-rk-theme',t);}}catch(e){}</script>
+    <script>window.lazyScripts=[]</script>
+
+    <!-- custom head -->
+    
+
+    
+    
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物","description":"把当年基于 ChatGPT API 手搓的 Chrome 划词插件「搞懂一切」重新用 AI 重构了一遍：支持自定义 API Key 与本地 Ollama/Magpie、悬浮卡片流式输出与 Markdown 排版，还加了 4 只可养成的赛博伴读像素宠物。","datePublished":"2026-12-10T08:08:00.000Z","dateModified":"2026-12-10T08:19:51.695Z","author":{"@type":"Person","name":"wistbean","url":"https://wistbean.org/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://wistbean.org/wechat-20261210-01.html"},"image":"https://wistbean.org/images/wechat/wechat-20261210-01/05.png"}</script>
+    
+
+</head>
+
+<body>
+    <div id="loading" class="active"></div>
+
+    <aside id="menu" class="hide" >
+  <div class="inner flex-row-vertical">
+    <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menu-off">
+        <i class="icon icon-lg icon-close"></i>
+    </a>
+    <div class="brand-wrap" style="background-image:url(/images/brand.jpg)">
+      <div class="brand">
+        <a href="/" class="avatar waves-effect waves-circle waves-light">
+          <img src="/img/avatar.jpg" alt="wistbean|肯定会">
+        </a>
+        <hgroup class="introduce">
+          <h5 class="nickname">wistbean</h5>
+          <a href="mailto:wistbean.bb@gmail.com" title="wistbean.bb@gmail.com" class="mail">wistbean.bb@gmail.com</a>
+        </hgroup>
+      </div>
+    </div>
+    <div class="scroll-wrap flex-col">
+      <ul class="nav">
+        
+            <li class="waves-block waves-effect">
+              <a href="/"  >
+                <i class="icon icon-lg icon-home"></i>
+                首页
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/archives/"  >
+                <i class="icon icon-lg icon-archives"></i>
+                归档
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/categories/"  >
+                <i class="icon icon-lg icon-bars"></i>
+                分类
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://wistbean.org/python-tutorial.html"  >
+                <i class="icon icon-lg icon-coffee"></i>
+                Python零基础入门教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2NzYyNjg2Nw==&action=getalbum&album_id=2448798954764255234#wechat_redirect"  >
+                <i class="icon icon-lg icon-bug"></i>
+                Python爬虫教程
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://vip.fxxkpython.com/?page_id=18"  >
+                <i class="icon icon-lg icon-code"></i>
+                加入我的VIP
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="https://boji.club/"  >
+                <i class="icon icon-lg icon-users"></i>
+                加入薄肌俱乐部
+              </a>
+            </li>
+        
+            <li class="waves-block waves-effect">
+              <a href="/#rk-about"  >
+                <i class="icon icon-lg icon-user"></i>
+                关于我
+              </a>
+            </li>
+        
+      </ul>
+    </div>
+  </div>
+</aside>
+
+    <main id="main">
+        <header class="top-header" id="header">
+    <div class="flex-row">
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light off" id="menu-toggle">
+          <i class="icon icon-lg icon-navicon"></i>
+        </a>
+        <div class="flex-col header-title ellipsis">我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物</div>
+        
+        <div class="search-wrap" id="search-wrap">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="back">
+                <i class="icon icon-lg icon-chevron-left"></i>
+            </a>
+            <input type="text" id="key" class="search-input" autocomplete="off" placeholder="vultr ss bbr v2ray 100美金">
+            <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="search">
+                <i class="icon icon-lg icon-search"></i>
+            </a>
+        </div>
+        
+        
+        <a href="javascript:;" class="header-icon waves-effect waves-circle waves-light" id="menuShare">
+            <i class="icon icon-lg icon-share-alt"></i>
+        </a>
+        
+
+    </div>
+</header>
+
+
+
+
+<div class="rk-top-strip rk-post-top-strip">
+  <div class="rk-post-top-inner">
+    <nav class="rk-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="rk-crumb-link">&larr; HOME</a>
+      <a href="/archives/" class="rk-crumb-link">/ARCHIVES</a>
+      <a href="/categories/" class="rk-crumb-link">/CATEGORIES</a>
+      
+      <a href="/categories/AI与编程/" class="rk-crumb-link">#AI与编程</a>
+      
+    </nav>
+    <div class="rk-swatches" role="group" aria-label="Accent color switcher">
+      <button type="button" class="rk-swatch-btn is-active" data-rk-swatch="mint" aria-pressed="true">
+        <span class="rk-swatch-chip" style="background:#aff9a3"></span>MINT
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="cyan" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#a0e9fd"></span>CYAN
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="yellow" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#fff67c"></span>YELLOW
+      </button>
+      <button type="button" class="rk-swatch-btn" data-rk-swatch="pink" aria-pressed="false">
+        <span class="rk-swatch-chip" style="background:#feb4f1"></span>PINK
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<header class="rk-post-banner post-header">
+  <div class="rk-post-banner-inner">
+    <div class="rk-post-banner-meta">
+      <span class="rk-eyebrow rk-pixel-dot">ARTICLE // LOG</span>
+      <time class="rk-meta-chip" datetime="2026-12-10T08:08:00.000Z">2026-12-10</time>
+      
+      <a href="/categories/AI与编程/" class="rk-meta-chip">AI与编程</a>
+      
+      <span class="rk-meta-chip">965 字 · ~2 min</span>
+    </div>
+    <h1 class="rk-post-title">我之前手搓的 Chrome 牛逼插件，重新用 AI 盘了一遍，顺手塞了只赛博宠物</h1>
+  </div>
+</header>
+
+<div class="rk-checker" aria-hidden="true"></div>
+
+<div class="container body-wrap rk-post-body-wrap">
+    
+    <aside class="post-widget">
+        <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
+            <h4>目录</h4>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#1-支持自定义-Key-与本地模型"><span class="post-toc-text">1. 支持自定义 Key 与本地模型</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#2-原地划词悬浮卡片"><span class="post-toc-text">2. 原地划词悬浮卡片</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#3-赛博伴读像素宠物"><span class="post-toc-text">3. 赛博伴读像素宠物</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#4-安装与使用"><span class="post-toc-text">4. 安装与使用</span></a></li></ol>
+        </nav>
+    </aside>
+
+
+<article id="post-wechat-20261210-01"
+  class="post-article article-type-post fade" itemprop="blogPost">
+
+    <div class="post-card">
+        <div class="post-content" id="post-content" itemprop="postContent">
+            <p>ChatGPT 刚开放 API 那会儿，帅彬写过一个叫<a href="/chatgpt-chrome-extension.html">「搞懂一切」的 Chrome 划词插件。</a></p>
+<p>当时还是我自己提供的 API，结果多人同时一用就卡，而且我的额度一下就给干没了…然后就搁置了。</p>
+<h2 id="1-支持自定义-Key-与本地模型"><a href="#1-支持自定义-Key-与本地模型" class="headerlink" title="1. 支持自定义 Key 与本地模型"></a>1. 支持自定义 Key 与本地模型</h2><p>现在大伙都有自己的 AI 了，这次最省心的一点，就是<strong>大家可以直接配置自己的 API Key</strong>，不用挤在一起抢额度，想用什么模型自己说了算。</p>
+<p>插件兼容任意 OpenAI 格式接口，内置了 OpenAI、DeepSeek、，以及本地免费的 Ollama 和 Magpie 等快捷预设，填好地址点一下刷新自动拉取模型列表，还能自定义系统提示词。</p>
+<p>所有 Key 和配置都只存在你自己的浏览器本地，直连模型接口，点开右上角「搞」字图标就能进入清爽的设置页：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/01.gif" alt="插件设置页与模型配置" title="">
+                </div>
+                <div class="image-caption">插件设置页与模型配置</div>
+            </figure>
+
+<h2 id="2-原地划词悬浮卡片"><a href="#2-原地划词悬浮卡片" class="headerlink" title="2. 原地划词悬浮卡片"></a>2. 原地划词悬浮卡片</h2><p>先看最核心的划词体验，现在鼠标一划，网页原地直接弹出悬浮卡片，字一个字流式往外蹦，能拖动也能一键复制：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/02.gif" alt="划词流式悬浮卡片效果" title="">
+                </div>
+                <div class="image-caption">划词流式悬浮卡片效果</div>
+            </figure>
+
+<p>支持干净的 Markdown 排版，不管是英文技术文档、古文名句还是代码片段，任何你不懂的，只要划一下就能给你讲明白：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/03.png" alt="英文技术文档与代码划词解释" title="">
+                </div>
+                <div class="image-caption">英文技术文档与代码划词解释</div>
+            </figure>
+
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/04.png" alt="干净的 Markdown 排版卡片" title="">
+                </div>
+                <div class="image-caption">干净的 Markdown 排版卡片</div>
+            </figure>
+
+<h2 id="3-赛博伴读像素宠物"><a href="#3-赛博伴读像素宠物" class="headerlink" title="3. 赛博伴读像素宠物"></a>3. 赛博伴读像素宠物</h2><p>细心的你可能注意到了，卡片顶上还探着一只像素小宠物，这也是这次最有意思的「赛博伴读」玩法，黑猫墨丸、柴犬团子、小兔雪球、企鹅波波 4 只任选领养，还能自己起名。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/05.png" alt="4 只赛博伴读像素宠物" title="">
+                </div>
+                <div class="image-caption">4 只赛博伴读像素宠物</div>
+            </figure>
+
+<p>为了不打扰看文章，<strong>平时阅读时它 1 个像素都不露，只有划词那一下才从卡片顶上探头陪你，平时就安静住在右上角图标里</strong>。</p>
+<p>每划 1,000 个词才会成长一次，一路从幼年期、成长期、成年期陪你养成资深伙伴，还支持标准、毒舌、书童三种解释口吻。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/06.png" alt="宠物成长阶段与解释口吻设置" title="">
+                </div>
+                <div class="image-caption">宠物成长阶段与解释口吻设置</div>
+            </figure>
+
+<p>纯工具党也可以一键关掉：</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/07.png" alt="一键关闭赛博伴读宠物开关" title="">
+                </div>
+                <div class="image-caption">一键关闭赛博伴读宠物开关</div>
+            </figure>
+
+<h2 id="4-安装与使用"><a href="#4-安装与使用" class="headerlink" title="4. 安装与使用"></a>4. 安装与使用</h2><p>想用的朋友，直接去 Chrome 应用商店搜「搞懂一切」安装就行，如果不会搜的，可以在本公众号里私信「牛逼插件」获取最新本地版安装。</p>
+<p>装好点右上角图标选个预设填上自己的 Key（本地 Ollama 或 Magpie 留空就行），领养一只顺眼的小宠物就能直接开划。</p>
+<figure class="image-bubble">
+                <div class="img-lightbox">
+                    <div class="overlay"></div>
+                    <img loading="lazy" src="/images/wechat/wechat-20261210-01/08.png" alt="安装与快速开划使用指南" title="">
+                </div>
+                <div class="image-caption">安装与快速开划使用指南</div>
+            </figure>
+
+<p>后面帅彬还在琢磨配个极简手机端，电脑上划过的词都喂进宠物肚子里，坐地铁时点开就能翻出来复习，你觉得咋样？评论区聊聊。</p>
+<p>OK，那么以上就是帅彬今天给你带来的分享，希望对你有帮助，那么我们下回见，peace！</p>
+
+        </div>
+
+        <blockquote class="post-copyright">
+    
+    <div class="content">
+      <!--  
+
+        
+        关注公众号「wistbean」，发送「帅书」获取我写的技术电子书
+        
+        -->
+        在公众号「帅彬老仙」发送「帅书」领取我写的技术电子书，转载请注明出处：
+        <a href="https://wistbean.org/wechat-20261210-01.html">
+                   wistbean
+        </a>
+    </div>
+    
+    <footer>
+        <a href="https://wistbean.org">
+            <img src="/img/avatar.jpg" alt="wistbean|帅彬老仙">
+            wistbean
+        </a>
+    </footer>
+</blockquote>
+
+        
+
+
+        <div class="post-footer">
+            
+	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Chrome插件/">Chrome插件</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/独立开发/">独立开发</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/项目实战/">项目实战</a></li></ul>
+
+
+            
+<div class="page-share-wrap">
+    
+
+<div class="page-share" id="pageShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html&title=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html&title=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20261210-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+
+    <a href="javascript:;" id="shareFab" class="page-share-fab waves-effect waves-circle">
+        <i class="icon icon-share-alt icon-lg"></i>
+    </a>
+</div>
+
+
+
+        </div>
+    </div>
+
+    
+<nav class="post-nav flex-row flex-justify-between flex-row-reverse">
+  
+
+  
+    <div class="waves-block waves-effect next">
+      <a href="/wechat-20261108-01.html" id="post-next" class="post-nav-link">
+        <div class="tips">Next <i class="icon icon-angle-right icon-lg icon-pl"></i></div>
+        <h4 class="title">我花了几千块，用 AI 打造了一个丝滑的健身小程序</h4>
+      </a>
+    </div>
+  
+</nav>
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+
+
+</div>
+
+        <footer class="footer">
+    <div class="top">
+        
+
+        <p>
+            
+                <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
+            
+            <span>本站已加入 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">署名-知识 4.0  (CC BY-NC-SA 4.0)国际协议 | 转载请注明链接出处</a></span>
+        </p>
+    </div>
+
+    
+</footer>
+
+    </main>
+    <div class="mask" id="mask"></div>
+<a href="javascript:;" id="gotop" class="waves-effect waves-circle waves-light"><span class="icon icon-lg icon-chevron-up"></span></a>
+
+
+
+<div class="global-share" id="globalShare">
+    <ul class="reset share-icons">
+      <li>
+        <a class="weibo share-sns" target="_blank" rel="noopener noreferrer" href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html&title=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&pic=https%3A%2F%2Fwistbean.org%2Fimg%2Favatar.jpg" data-title="微博">
+          <i class="icon icon-weibo"></i>
+        </a>
+      </li>
+      <li>
+        <a class="weixin share-sns wxFab" href="javascript:;" data-title="微信">
+          <i class="icon icon-weixin"></i>
+        </a>
+      </li>
+      <li>
+        <a class="qq share-sns" target="_blank" rel="noopener noreferrer" href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html&title=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&source=wistbean%EF%BC%88%E5%B0%8F%E5%B8%85b%EF%BC%89%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%EF%BC%9A%E5%86%99%E7%82%B9%E4%BB%A3%E7%A0%81%E3%80%81%E5%86%99%E7%82%B9%E6%96%87%E7%AB%A0%E3%80%81%E5%81%9A%E7%82%B9%E5%B0%8F%E4%BA%8B%E4%B8%9A%EF%BC%8C%E5%88%86%E4%BA%AB%20Python%E3%80%81AI%E3%80%81%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E4%B8%8E%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94%E3%80%82" data-title="QQ">
+          <i class="icon icon-qq"></i>
+        </a>
+      </li>
+      <li>
+        <a class="facebook share-sns" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html" data-title="Facebook">
+          <i class="icon icon-facebook"></i>
+        </a>
+      </li>
+      <li>
+        <a class="twitter share-sns" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E6%88%91%E4%B9%8B%E5%89%8D%E6%89%8B%E6%90%93%E7%9A%84%20Chrome%20%E7%89%9B%E9%80%BC%E6%8F%92%E4%BB%B6%EF%BC%8C%E9%87%8D%E6%96%B0%E7%94%A8%20AI%20%E7%9B%98%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%8C%E9%A1%BA%E6%89%8B%E5%A1%9E%E4%BA%86%E5%8F%AA%E8%B5%9B%E5%8D%9A%E5%AE%A0%E7%89%A9%E3%80%8B%20%E2%80%94%20wistbean&url=https%3A%2F%2Fwistbean.org%2Fwechat-20261210-01.html" data-title="Twitter">
+          <i class="icon icon-twitter"></i>
+        </a>
+      </li>
+      <li>
+        <a class="copylink share-sns rk-copy-link-btn" href="javascript:;" data-url="https://wistbean.org/wechat-20261210-01.html" data-title="复制链接">
+          <i class="icon icon-link"></i>
+        </a>
+      </li>
+    </ul>
+ </div>
+
+
+<div class="page-modal wx-share" id="wxShare">
+    <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
+    <p>扫一扫，分享到微信</p>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGCAAAAACs8KCBAAACKklEQVR42u3aQW7DMAwF0dz/0u62QGtlPqkEsDhaBYmh6HlBkCJfL7yum/X717vn02f+PrltyZAh47GMa7n4se52JjusP6/PJkOGjDkMcggefEnovHuGvCwZMmTIINuhIIgTPhJ8ZciQISNlpME3/UaGDBkyakXsOvnrhN2v1uIyZMh4IIPfun//80f6GzJkyHgU4woX3ycNl1djyZAh42xG2owkiWCt3CU7vEk0ZciQMYDBy9d+I5PsmcJkyJBxKqN/xdYfnuCv4BYsQ4aMoxkknKUFZ2fYgrcZ/jmbDBkyDmXwMpJ/s3f8gvyLDBkyZjLWiV1nzCINuyj4ypAh42hGWqDWUr295fFtSSxDhoxDGbXLr/RAnVCLEkoZMmQMYOxNENd/3GkhoDELGTJkHMeopXQ8KNeaAbViW4YMGacy0uYlT+M6Y2Rp0JchQ8bZDBIueRGbNhtIghi8YhkyZAxgpGUtCaO1xkOx0JUhQ8YARmeQiz9ZSxBRuStDhowBjPR+blchSgIuCtMyZMgYwKhdk/GLubTZwC/vZMiQMYdRC4hpJ5ED4n6lDBkyDmXUmgH8sqw2C8GbEDJkyJjA4Cu9GuOkNB2sNTBkyJDxdEZtqIK8lU7yl7Y8ZciQMYHRKW5rLcld4x0yZMiQsSu7TItS0q7YEHBlyJAxgEGCbzpAVhs4kyFDxgRGmuTxIjMdFPv4dZsMGTIeyOhMavDGZ/oKeIiXIUPG0Ywf1I0ZBn1IuHcAAAAASUVORK5CYII=" alt="微信分享二维码">
+</div>
+
+
+
+
+    <script src="/js/waves.min.js"></script>
+<script>
+var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
+
+
+</script>
+
+<script src="/js/main.min.js?v=1.7.2"></script>
+
+
+<div class="search-panel" id="search-panel">
+    <ul class="search-result" id="search-result"></ul>
+</div>
+<template id="search-tpl">
+<li class="item">
+    <a href="{path}" class="waves-block waves-effect">
+        <div class="title ellipsis" title="{title}">{title}</div>
+        <div class="flex-row flex-middle">
+            <div class="tags ellipsis">
+                {tags}
+            </div>
+            <time class="flex-col time">{date}</time>
+        </div>
+    </a>
+</li>
+</template>
+
+<script src="/js/search.min.js?v=1.7.2" async></script>
+
+
+
+
+
+
+
+
+
+<script src="/js/geek-theme.js"></script>
+
+</body>
+</html>
